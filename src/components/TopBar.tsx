@@ -30,6 +30,7 @@ export function TopBar({ courses, filters, mode, onChange, onReset, onPickCourse
 
   const suggestions = useMemo(() => (q ? courses.filter((c) => matchesQuery(c, q)).slice(0, 8) : []), [courses, q]);
   const allMatches = useMemo(() => (q ? courses.filter((c) => matchesQuery(c, q)) : []), [courses, q]);
+  const HAS_NO_CADDIE_DATA = useMemo(() => courses.some((c) => c.noCaddieAvailable !== null), [courses]);
 
   const regionCounts = useMemo(() => {
     const m = new Map<Region, number>();
@@ -177,14 +178,17 @@ export function TopBar({ courses, filters, mode, onChange, onReset, onPickCourse
           </select>
         </label>
 
-        <button
-          type="button"
-          className={`chip${filters.noCaddie ? ' is-on' : ''}`}
-          aria-pressed={filters.noCaddie}
-          onClick={() => onChange({ noCaddie: !filters.noCaddie })}
-        >
-          노캐디 가능
-        </button>
+        {/* 노캐디 필터: 확인된 노캐디 정보가 있는 골프장이 생기면 다시 노출한다. */}
+        {HAS_NO_CADDIE_DATA && (
+          <button
+            type="button"
+            className={`chip${filters.noCaddie ? ' is-on' : ''}`}
+            aria-pressed={filters.noCaddie}
+            onClick={() => onChange({ noCaddie: !filters.noCaddie })}
+          >
+            노캐디 가능
+          </button>
+        )}
 
         <button
           type="button"

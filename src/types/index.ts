@@ -87,7 +87,8 @@ export interface Course {
   type: CourseType;
   phone?: string;
   website?: string;
-  noCaddieAvailable: boolean;
+  /** 노캐디 가능 여부. null = 미확인 (확인된 출처가 생기면 true/false로 채운다). */
+  noCaddieAvailable: boolean | null;
   /**
    * 대표가(headline): 비회원 18홀 1인 기준 주중/주말. 지도 핀·가격 필터·최저가 정렬에 쓴다.
    * feeStatus === 'official' 일 때만 실제 공식 요금에서 도출된 값이고, 나머지는 데모 값.
