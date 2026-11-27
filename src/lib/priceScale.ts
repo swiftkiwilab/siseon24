@@ -1,5 +1,5 @@
 import type { Course } from '../types';
-import { feeOf, toManwon, type FeeMode } from './format';
+import { feeOf, hasKnownFee, toManwon, type FeeMode } from './format';
 
 /**
  * Ordinal single-hue (green) ramp, light = cheap -> dark = expensive.
@@ -22,7 +22,10 @@ function roundTo5k(won: number) {
 
 /** Quantile buckets over all courses for the given mode, rounded to 0.5만원. */
 export function buildPriceScale(courses: Course[], mode: FeeMode): PriceScale {
-  const fees = courses.map((c) => feeOf(c, mode)).sort((a, b) => a - b);
+  const fees = courses
+    .filter(hasKnownFee)
+    .map((c) => feeOf(c, mode))
+    .sort((a, b) => a - b);
   let breaks: number[];
   if (fees.length < 5) {
     breaks = mode === 'weekday' ? [120000, 160000, 200000, 250000] : [160000, 210000, 260000, 310000];

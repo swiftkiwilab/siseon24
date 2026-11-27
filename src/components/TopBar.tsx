@@ -9,7 +9,7 @@ import {
   type Filters,
   type HolesFilter,
 } from '../lib/filters';
-import { feeOf, toManwon, type FeeMode } from '../lib/format';
+import { feeShortLabel, type FeeMode } from '../lib/format';
 import { ChevronDown, CloseIcon, HeartIcon, SearchIcon } from './Icons';
 import { Logo } from './Logo';
 
@@ -88,7 +88,7 @@ export function TopBar({ courses, filters, mode, onChange, onReset, onPickCourse
                   >
                     <span className="suggest-name">{c.name}</span>
                     <span className="suggest-meta">
-                      {c.region} · {c.holes}홀 · {toManwon(feeOf(c, mode))}
+                      {c.region} · {c.holes}홀 · {feeShortLabel(c, mode)}
                     </span>
                   </button>
                 </li>

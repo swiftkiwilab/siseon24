@@ -3,7 +3,7 @@ import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { MarkerClusterGroup } from 'leaflet.markercluster';
 import type { Course } from '../types';
-import { feeOf, toManwon, type FeeMode } from '../lib/format';
+import { feeOf, feeShortLabel, hasKnownFee, toManwon, type FeeMode } from '../lib/format';
 import { PRICE_COLORS, PRICE_INKS, type PriceScale } from '../lib/priceScale';
 
 interface Props {
@@ -19,16 +19,21 @@ const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!);
 
 function pillIcon(course: Course, mode: FeeMode, scale: PriceScale, selected: boolean, fav: boolean) {
+  const known = hasKnownFee(course);
+  const official = course.feeStatus === 'official';
   const fee = feeOf(course, mode);
   const b = scale.bucketOf(fee);
-  const style = selected ? '' : `background:${PRICE_COLORS[b]};color:${PRICE_INKS[b]};--tail:${PRICE_COLORS[b]}`;
+  // 실시간 변동 요금: 가격 색 대신 중립 회색 + '변동'
+  const style = selected || !known ? '' : `background:${PRICE_COLORS[b]};color:${PRICE_INKS[b]};--tail:${PRICE_COLORS[b]}`;
+  const label = known ? `${toManwon(fee)}원${official ? ', 공식 요금' : ''}` : '실시간 변동 요금';
+  const cls = `pill${selected ? ' is-selected' : ''}${known ? '' : ' is-dynamic'}`;
   return L.divIcon({
     className: 'pin-anchor',
     iconSize: [0, 0],
     iconAnchor: [0, 0],
-    html: `<div class="pill${selected ? ' is-selected' : ''}" style="${style}" role="button" aria-label="${escapeHtml(
-      course.name,
-    )} ${toManwon(fee)}원">${fav ? '<span class="pill-fav" aria-hidden="true">♥</span>' : ''}${toManwon(fee)}</div>`,
+    html: `<div class="${cls}" style="${style}" role="button" aria-label="${escapeHtml(course.name)} ${label}">${
+      fav ? '<span class="pill-fav" aria-hidden="true">♥</span>' : ''
+    }${feeShortLabel(course, mode)}${official ? '<span class="pill-ok" aria-hidden="true"></span>' : ''}</div>`,
   });
 }
 
@@ -55,13 +60,13 @@ export function ClusterLayer({ courses, mode, scale, selectedId, favorites, onSe
       iconCreateFunction: (cluster: { getAllChildMarkers(): L.Marker[]; getChildCount(): number }) => {
         const children = cluster.getAllChildMarkers() as CourseMarker[];
         const min = Math.min(...children.map((m) => m.fee ?? Infinity));
-        const b = scaleRef.current.bucketOf(min);
+        const ring = Number.isFinite(min) ? PRICE_COLORS[scaleRef.current.bucketOf(min)] : '#c9cec9';
         const n = cluster.getChildCount();
         const size = n >= 20 ? 60 : n >= 8 ? 54 : 48;
         return L.divIcon({
           className: 'pin-anchor',
           iconSize: [0, 0],
-          html: `<div class="cluster" style="width:${size}px;height:${size}px;--ring:${PRICE_COLORS[b]}"><b>${n}곳</b><small>${
+          html: `<div class="cluster" style="width:${size}px;height:${size}px;--ring:${ring}"><b>${n}곳</b><small>${
             Number.isFinite(min) ? `${toManwon(min)}~` : ''
           }</small></div>`,
         });
@@ -92,7 +97,7 @@ export function ClusterLayer({ courses, mode, scale, selectedId, favorites, onSe
         riseOnHover: true,
       });
       m.courseId = c.id;
-      m.fee = feeOf(c, mode);
+      m.fee = hasKnownFee(c) ? feeOf(c, mode) : undefined;
       m.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
         onSelectRef.current(c.id);

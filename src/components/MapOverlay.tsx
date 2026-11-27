@@ -42,15 +42,28 @@ export function Legend({ scale, mode }: { scale: PriceScale; mode: FeeMode }) {
             {l}
           </li>
         ))}
+        <li className="legend-note">
+          <span className="legend-ok" aria-hidden="true" />
+          공식 요금
+        </li>
+        <li className="legend-note">
+          <span className="legend-dyn" aria-hidden="true">변동</span>
+          실시간 요금
+        </li>
       </ul>}
     </div>
   );
 }
 
-export function DemoBanner({ onClose }: { onClose: () => void }) {
+/** officialCount: 공식 요금표에서 대표가를 도출한 골프장 수 */
+export function DemoBanner({ officialCount, onClose }: { officialCount: number; onClose: () => void }) {
   return (
     <div className="demo-banner" role="note">
-      <span>그린피·후기는 데모 데이터입니다</span>
+      <span>
+        {officialCount > 0
+          ? `공식 요금은 ${officialCount}곳만 · 나머지 그린피·후기는 데모`
+          : '그린피·후기는 데모 데이터입니다'}
+      </span>
       <button type="button" onClick={onClose} aria-label="안내 닫기">
         ✕
       </button>

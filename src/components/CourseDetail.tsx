@@ -1,6 +1,8 @@
 import type { Course, Review } from '../types';
 import { FEE_MODE_LABEL, formatWon, toManwon, type FeeMode } from '../lib/format';
-import { RATING_KEYS, RATING_LABEL, feeTrendInsight, summarizePaidFees, summarizeRatings } from '../lib/stats';
+import { officialSheetOf } from '../lib/fees';
+import { RATING_KEYS, RATING_LABEL, feeTrendInsight, summarizeRatings } from '../lib/stats';
+import { FeeTableCard, ReportedFeesCard, SourceChip } from './FeeTable';
 import { FeeTrendChart } from './FeeTrendChart';
 import { GlobeIcon, HeartIcon, PencilIcon, PhoneIcon, PinIcon, CloseIcon } from './Icons';
 import { ReviewList } from './ReviewList';
@@ -25,7 +27,15 @@ export function CourseHeader({ course, mode, isFav, onToggleFav, onClose }: Head
         </div>
         <h2>{course.name}</h2>
         <p className="muted small">
-          {course.region} · {FEE_MODE_LABEL[mode]} <b className="fee-inline">{toManwon(course.greenFee[mode])}원</b>
+          {course.region} ·{' '}
+          {course.feeStatus === 'dynamic' ? (
+            <b className="fee-inline">실시간 변동 요금</b>
+          ) : (
+            <>
+              {FEE_MODE_LABEL[mode]} <b className="fee-inline">{toManwon(course.greenFee[mode])}원</b>{' '}
+              <SourceChip kind={course.feeStatus === 'official' ? 'official' : 'demo'} />
+            </>
+          )}
         </p>
       </div>
       <div className="detail-actions">
@@ -57,7 +67,8 @@ interface BodyProps {
 export function CourseBody({ course, mode, reviews, userReviewIds, onWriteReview }: BodyProps) {
   const insight = feeTrendInsight(course, mode);
   const ratings = summarizeRatings(reviews);
-  const paid = summarizePaidFees(reviews);
+  const sheet = officialSheetOf(course.id);
+  const dynamic = course.feeStatus === 'dynamic';
 
   let insightText = '';
   let insightTone: 'cheap' | 'pricey' | 'even' = 'even';
@@ -77,13 +88,19 @@ export function CourseBody({ course, mode, reviews, userReviewIds, onWriteReview
     <div className="detail-body">
       <div className="fee-cards">
         {(['weekday', 'weekend'] as FeeMode[]).map((m) => (
-          <div key={m} className={`fee-card${m === mode ? ' is-on' : ''}`}>
+          <div key={m} className={`fee-card${m === mode ? ' is-on' : ''}${course.feeStatus === 'demo' ? ' is-demo' : ''}`}>
             <span className="fee-card-label">{FEE_MODE_LABEL[m]} 그린피</span>
-            <strong>{formatWon(course.greenFee[m])}</strong>
+            <strong>{dynamic ? '변동' : formatWon(course.greenFee[m])}</strong>
           </div>
         ))}
       </div>
-      <p className="muted xsmall">18홀 1인 기준 · 카트비/캐디피 별도</p>
+      <p className="muted xsmall">
+        {course.feeStatus === 'official'
+          ? '공식 기준요금 · 비회원 18홀 1인 · 카트비/캐디피 별도'
+          : dynamic
+            ? '실시간 변동 요금 · 공식 예약 페이지에서 확인'
+            : '데모 가격 · 18홀 1인 기준 · 카트비/캐디피 별도'}
+      </p>
 
       <ul className="info-list">
         <li>
@@ -106,49 +123,23 @@ export function CourseBody({ course, mode, reviews, userReviewIds, onWriteReview
         )}
       </ul>
 
-      <section className="card">
-        <div className="card-head">
-          <h3>{FEE_MODE_LABEL[mode]} 그린피 추이</h3>
-          <span className="muted xsmall">최근 12개월</span>
-        </div>
-        {insight && <p className={`insight insight-${insightTone}`}>{insightText}</p>}
-        <FeeTrendChart history={course.feeHistory} mode={mode} current={course.greenFee[mode]} />
-      </section>
+      <FeeTableCard course={course} sheet={sheet} mode={mode} />
 
       <section className="card">
         <div className="card-head">
-          <h3>실제 낸 그린피</h3>
-          <span className="muted xsmall">후기 제보 {paid.all.count}건</span>
+          <h3>{FEE_MODE_LABEL[mode]} 그린피 추이</h3>
+          <span className="muted xsmall">
+            최근 12개월 <SourceChip kind="demo" />
+          </span>
         </div>
-        {paid.all.count === 0 ? (
-          <p className="muted small">아직 제보가 없어요. 후기를 쓰면서 실제 낸 금액을 알려주세요.</p>
-        ) : (
-          <div className="paid">
-            <div className="paid-main">
-              평균 <strong>{formatWon(paid.all.avg)}</strong>
-            </div>
-            <div className="paid-split">
-              {(['weekday', 'weekend'] as FeeMode[]).map((m) => {
-                const s = paid[m];
-                if (!s.count) return null;
-                const diff = ((s.avg - course.greenFee[m]) / course.greenFee[m]) * 100;
-                return (
-                  <span key={m}>
-                    {FEE_MODE_LABEL[m]} {toManwon(s.avg)} ({s.count}건)
-                    {Math.abs(diff) >= 1 && (
-                      <em className={diff < 0 ? 'down' : 'up'}>
-                        {' '}
-                        정가 대비 {diff < 0 ? '▼' : '▲'}
-                        {Math.round(Math.abs(diff))}%
-                      </em>
-                    )}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <p className="muted xsmall trend-demo-note">
+          월별 추이는 아직 수집 전이라 데모 곡선이에요{course.feeStatus === 'official' ? ' (이번 달 = 공식 기준요금)' : ''}.
+        </p>
+        {insight && course.feeStatus === 'demo' && <p className={`insight insight-${insightTone}`}>{insightText}</p>}
+        <FeeTrendChart history={course.feeHistory} mode={mode} current={course.greenFee[mode]} />
       </section>
+
+      <ReportedFeesCard course={course} sheet={sheet} reviews={reviews} />
 
       <section className="card">
         <div className="card-head">

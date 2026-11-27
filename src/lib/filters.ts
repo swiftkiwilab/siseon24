@@ -1,5 +1,5 @@
 import type { Course, CourseType, Region } from '../types';
-import { feeOf, type FeeMode } from './format';
+import { feeOf, hasKnownFee, type FeeMode } from './format';
 
 export const ALL_REGIONS: Region[] = [
   '서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종',
@@ -81,9 +81,13 @@ export function applyFilters(
     if (f.holes === '18' && c.holes !== 18) return false;
     if (f.holes === '27+' && c.holes < 27) return false;
     if (f.noCaddie && !c.noCaddieAvailable) return false;
-    const fee = feeOf(c, mode);
-    if (preset.min != null && fee < preset.min) return false;
-    if (preset.max != null && fee >= preset.max) return false;
+    if (preset.min != null || preset.max != null) {
+      // 실시간 변동 요금 골프장은 가격대가 정해져 있지 않으므로 가격 필터에서 제외
+      if (!hasKnownFee(c)) return false;
+      const fee = feeOf(c, mode);
+      if (preset.min != null && fee < preset.min) return false;
+      if (preset.max != null && fee >= preset.max) return false;
+    }
     if (f.favoritesOnly && !favorites.has(c.id)) return false;
     return true;
   });

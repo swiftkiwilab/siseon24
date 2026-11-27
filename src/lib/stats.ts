@@ -1,5 +1,5 @@
 import type { Course, RatingBreakdown, Review } from '../types';
-import { isWeekendDate, type FeeMode } from './format';
+import { type FeeMode } from './format';
 
 export const RATING_KEYS: (keyof RatingBreakdown)[] = ['green', 'difficulty', 'caddie', 'facility', 'value'];
 export const RATING_LABEL: Record<keyof RatingBreakdown, string> = {
@@ -24,20 +24,6 @@ export function summarizeRatings(reviews: Review[]): RatingSummary {
   for (const k of RATING_KEYS) averages[k] = mean(reviews.map((r) => r.ratings[k]));
   const overall = mean([averages.green, averages.caddie, averages.facility, averages.value].filter(Number.isFinite));
   return { count: reviews.length, averages, overall };
-}
-
-export interface PaidFeeSummary {
-  all: { avg: number; count: number };
-  weekday: { avg: number; count: number };
-  weekend: { avg: number; count: number };
-}
-
-export function summarizePaidFees(reviews: Review[]): PaidFeeSummary {
-  const withFee = reviews.filter((r) => typeof r.paidFee === 'number' && r.paidFee > 0);
-  const wk = withFee.filter((r) => !isWeekendDate(r.playedOn));
-  const we = withFee.filter((r) => isWeekendDate(r.playedOn));
-  const s = (rs: Review[]) => ({ avg: mean(rs.map((r) => r.paidFee as number)), count: rs.length });
-  return { all: s(withFee), weekday: s(wk), weekend: s(we) };
 }
 
 export interface TrendInsight {

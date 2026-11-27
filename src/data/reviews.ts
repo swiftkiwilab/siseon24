@@ -155,7 +155,9 @@ function generate(): Review[] {
       const month = int(6, 11);
       const day = int(1, DAYS_IN_MONTH[month]);
       const playedOn = `2026-${pad(month)}-${pad(day)}`;
-      const weekend = rand() < 0.45;
+      rand(); // keep the seeded sequence stable for the values below
+      const dow = new Date(Date.UTC(2026, month - 1, day)).getUTCDay();
+      const weekend = dow === 0 || dow === 6; // match the play date so 주중/주말 grouping is consistent
       const point = c.feeHistory.find((p) => p.month === `2026-${pad(month)}`) ?? c.feeHistory[11];
       const listed = weekend ? point.weekend : point.weekday;
       const paidFee = rand() < 0.8 ? Math.round((listed * (0.92 + rand() * 0.14)) / 5000) * 5000 : undefined;

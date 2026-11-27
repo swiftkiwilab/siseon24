@@ -14,8 +14,19 @@ export function formatWon(won: number): string {
   return `${Math.round(won).toLocaleString('ko-KR')}원`;
 }
 
+/** 대표가(headline). 실시간 변동 골프장은 데모 값이므로 hasKnownFee 로 먼저 거른다. */
 export function feeOf(course: Course, mode: FeeMode): number {
   return course.greenFee[mode];
+}
+
+/** false = 실시간 변동 요금(대표가가 데모 값이라 숫자로 보여주거나 비교하지 않음). */
+export function hasKnownFee(course: Course): boolean {
+  return course.feeStatus !== 'dynamic';
+}
+
+/** 핀·목록용 짧은 가격 라벨: '22만' 또는 '변동'. */
+export function feeShortLabel(course: Course, mode: FeeMode): string {
+  return hasKnownFee(course) ? toManwon(feeOf(course, mode)) : '변동';
 }
 
 /** 'YYYY-MM-DD' -> '2026.11.02' */
@@ -39,14 +50,6 @@ export function todayYMD(): string {
   const d = new Date();
   const p = (n: number) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
-}
-
-/** Saturday/Sunday by the calendar date (holidays ignored). */
-export function isWeekendDate(ymd: string): boolean {
-  const [y, m, d] = ymd.split('-').map(Number);
-  if (!y || !m || !d) return false;
-  const day = new Date(y, m - 1, d).getDay();
-  return day === 0 || day === 6;
 }
 
 export function makeId(): string {

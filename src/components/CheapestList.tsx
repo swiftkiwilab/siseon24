@@ -1,5 +1,5 @@
 import type { Course } from '../types';
-import { FEE_MODE_LABEL, toManwon, type FeeMode } from '../lib/format';
+import { FEE_MODE_LABEL, feeShortLabel, hasKnownFee, type FeeMode } from '../lib/format';
 import { PRICE_COLORS, PRICE_INKS, type PriceScale } from '../lib/priceScale';
 import { HeartIcon } from './Icons';
 
@@ -33,8 +33,8 @@ export function CheapestList({ courses, mode, scale, favorites, onPick }: Props)
   return (
     <ol className="cheap-list">
       {courses.map((c, i) => {
-        const fee = c.greenFee[mode];
-        const b = scale.bucketOf(fee);
+        const known = hasKnownFee(c);
+        const b = scale.bucketOf(c.greenFee[mode]);
         return (
           <li key={c.id}>
             <button type="button" className="cheap-item" onClick={() => onPick(c)}>
@@ -43,13 +43,17 @@ export function CheapestList({ courses, mode, scale, favorites, onPick }: Props)
                 <span className="cheap-name">
                   {c.name}
                   {favorites.has(c.id) && <HeartIcon size={13} filled className="fav-mini" />}
+                  {c.feeStatus === 'official' && <span className="src-chip src-official">공식</span>}
                 </span>
                 <span className="muted xsmall">
                   {c.region} · {c.type} · {c.holes}홀{c.noCaddieAvailable ? ' · 노캐디' : ''}
                 </span>
               </span>
-              <span className="price-badge" style={{ background: PRICE_COLORS[b], color: PRICE_INKS[b] }}>
-                {toManwon(fee)}
+              <span
+                className={`price-badge${known ? '' : ' is-dynamic'}`}
+                style={known ? { background: PRICE_COLORS[b], color: PRICE_INKS[b] } : undefined}
+              >
+                {feeShortLabel(c, mode)}
               </span>
             </button>
           </li>

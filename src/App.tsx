@@ -15,13 +15,14 @@ import { useFavorites } from './hooks/useFavorites';
 import { useReviews } from './hooks/useReviews';
 import { useStoredState } from './hooks/useStoredState';
 import { DEFAULT_FILTERS, applyFilters, type Filters } from './lib/filters';
-import { type FeeMode } from './lib/format';
+import { hasKnownFee, type FeeMode } from './lib/format';
 import { buildPriceScale } from './lib/priceScale';
 import { STORAGE_KEYS } from './lib/storage';
 
 const isFeeMode = (v: unknown): v is FeeMode => v === 'weekday' || v === 'weekend';
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean';
 const EMPTY: Review[] = [];
+const OFFICIAL_COUNT = courses.filter((c) => c.feeStatus === 'official').length;
 const REVIEW_THANKS = '후기가 등록됐어요. 고마워요!';
 
 export default function App() {
@@ -46,7 +47,9 @@ export default function App() {
 
   const visibleSorted = useMemo(() => {
     const inView = bounds ? filtered.filter((c) => bounds.contains([c.lat, c.lng])) : filtered;
-    return [...inView].sort((a, b) => a.greenFee[mode] - b.greenFee[mode]);
+    // 실시간 변동 요금 골프장은 가격 비교가 안 되므로 맨 뒤로
+    const key = (c: Course) => (hasKnownFee(c) ? c.greenFee[mode] : Infinity);
+    return [...inView].sort((a, b) => key(a) - key(b));
   }, [filtered, bounds, mode]);
 
   // toast auto-hide
@@ -147,7 +150,7 @@ export default function App() {
 
       {!selected && !listOpen && (
         <div className="bottom-dock">
-          {!bannerDismissed && <DemoBanner onClose={() => setBannerDismissed(true)} />}
+          {!bannerDismissed && <DemoBanner officialCount={OFFICIAL_COUNT} onClose={() => setBannerDismissed(true)} />}
           <button type="button" className="fab" onClick={() => setListOpen(true)}>
             <ListIcon size={18} />
             현재 화면 최저가

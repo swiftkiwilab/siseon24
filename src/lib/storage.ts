@@ -25,6 +25,7 @@ export function writeJSON(key: string, value: unknown): boolean {
 export const STORAGE_KEYS = {
   reviews: 'reviews.v1',
   favorites: 'favorites.v1',
-  bannerDismissed: 'demoBannerDismissed.v1',
+  // v2: 배너 문구가 '일부만 공식 요금'으로 바뀌어 다시 한 번 보여준다
+  bannerDismissed: 'demoBannerDismissed.v2',
   feeMode: 'feeMode.v1',
 } as const;

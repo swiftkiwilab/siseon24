@@ -3,10 +3,18 @@
  *
  * - 골프장 이름 / 지역 / 주소(시·군 단위) / 좌표 / 홀 수 / 운영형태는 공개된 일반 정보를
  *   바탕으로 한 근사치입니다. 좌표는 ~1–2km 오차가 있을 수 있습니다.
- * - 그린피(greenFee, feeHistory)는 실제 가격이 아닌 DEMO 데이터입니다.
- *   시드 고정 난수로 생성되므로 새로고침해도 값이 변하지 않습니다.
+ * - 대표 그린피(greenFee):
+ *   · 공식 요금표가 수집된 골프장(data/officialFees.ts)은 공식 비회원 18홀 요금에서 도출합니다
+ *     (규칙: lib/fees.ts `headlineFromSheet`). feeStatus = 'official'.
+ *   · 실시간 변동 요금 골프장은 데모 값을 유지하고 feeStatus = 'dynamic' (UI에서 숫자 대신 '변동').
+ *   · 나머지는 DEMO 데이터입니다. feeStatus = 'demo'.
+ * - 요금 추이(feeHistory)는 항상 DEMO 데이터입니다. 공식 요금이 있는 골프장은 마지막 달이
+ *   공식 대표가와 맞도록 데모 곡선을 비례 조정합니다(차트가 대표가와 어긋나지 않게).
+ * - 데모 값은 시드 고정 난수로 생성되므로 새로고침해도 변하지 않습니다.
  */
-import type { Course, CourseType, FeePoint, Region } from '../types';
+import type { Course, CourseType, FeePoint, GreenFee, Region } from '../types';
+import { OFFICIAL_FEE_SHEETS } from './officialFees';
+import { headlineFromSheet } from '../lib/fees';
 
 interface CourseSeed {
   name: string;
@@ -166,16 +174,42 @@ function buildFeeHistory(seed: CourseSeed, rand: () => number): FeePoint[] {
   });
 }
 
+/** Scale a demo curve so its last point equals the official headline (per mode). */
+function anchorHistory(hist: FeePoint[], headline: GreenFee): FeePoint[] {
+  const last = hist[hist.length - 1];
+  const kd = headline.weekday / last.weekday;
+  const ke = headline.weekend / last.weekend;
+  return hist.map((p, i) =>
+    i === hist.length - 1
+      ? { month: p.month, weekday: headline.weekday, weekend: headline.weekend }
+      : { month: p.month, weekday: round5k(p.weekday * kd), weekend: round5k(p.weekend * ke) },
+  );
+}
+
+const SHEETS = new Map(OFFICIAL_FEE_SHEETS.map((s) => [s.courseId, s]));
+const originOf = (url: string) => {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return undefined;
+  }
+};
+
 const regionCounters: Partial<Record<Region, number>> = {};
 
 export const courses: Course[] = SEEDS.map((seed) => {
   const n = (regionCounters[seed.region] = (regionCounters[seed.region] ?? 0) + 1);
   const id = `${REGION_SLUG[seed.region]}-${String(n).padStart(3, '0')}`;
   const rand = mulberry32(hashString(id));
-  const feeHistory = buildFeeHistory(seed, rand);
-  const current = feeHistory[feeHistory.length - 1];
+  const demoHistory = buildFeeHistory(seed, rand);
+  const demoCurrent = demoHistory[demoHistory.length - 1];
   // 노캐디: 대중제 위주로 일부 허용
   const noCaddieAvailable = rand() < (seed.type === '대중제' ? 0.55 : 0.12);
+  const sheet = SHEETS.get(id);
+  const official = headlineFromSheet(sheet);
+  const feeHistory = official ? anchorHistory(demoHistory, official) : demoHistory;
+  const greenFee: GreenFee = official ?? { weekday: demoCurrent.weekday, weekend: demoCurrent.weekend };
+  const website = sheet ? originOf(sheet.sourceUrl) : undefined;
   return {
     id,
     name: seed.name,
@@ -185,8 +219,11 @@ export const courses: Course[] = SEEDS.map((seed) => {
     lng: seed.lng,
     holes: seed.holes,
     type: seed.type,
+    ...(website ? { website } : {}),
     noCaddieAvailable,
-    greenFee: { weekday: current.weekday, weekend: current.weekend },
+    greenFee,
+    feeStatus: official ? 'official' : sheet?.dynamicPricing ? 'dynamic' : 'demo',
     feeHistory,
+    feeHistorySource: 'demo',
   };
 });
