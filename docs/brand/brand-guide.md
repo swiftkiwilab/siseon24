@@ -1,8 +1,9 @@
-# 잔디수다 브랜드 가이드 (v2)
+# 잔디수다 브랜드 가이드 (v2.1)
 
 ![잔디수다 브랜드 보드 v2](./brand-board.png)
 
 > v1(깃발 말풍선, 녹색 단색)은 `docs/brand/v1/`에 참고용으로 보관되어 있습니다.
+> v2.1에서는 심볼·컬러는 그대로 두고 **워드마크만** SUIT Heavy 기반 레터링으로 교체했습니다. 이전 v2 손글씨 모노라인 워드마크와 그 락업은 `docs/brand/archive/v2-handdrawn-wordmark/`에 보관되어 있습니다 (사용 금지, 참고용).
 
 ## 1. 이름과 태그라인
 
@@ -30,6 +31,7 @@
 | `symbol-mono.svg` | 단색(잉크) 심볼 — 인쇄, 흑백, 도장 |
 | `symbol-white.svg` | 흰색 단색 심볼 — 어두운/사진 배경 |
 | `wordmark.svg` | 워드마크 단독 (잔디 그린 + 수다 오렌지) |
+| `wordmark-on-dark.svg` | 딥 그린 배경용 워드마크 (잔디 = 라임, 수다 = 오렌지) |
 | `wordmark-mono.svg` / `wordmark-white.svg` | 워드마크 단색 / 흰색 |
 | `logo-horizontal.svg` | **기본 가로형 로고** (심볼 + 워드마크) — 흰색·크림 배경 |
 | `logo-horizontal-on-dark.svg` | 딥 그린 배경용 컬러 로고 (잔디 = 라임, 수다 = 오렌지) |
@@ -37,11 +39,13 @@
 | `logo-horizontal-white.svg` | 가로형 흰색 (어두운 배경, 단색 인쇄) |
 | `mascot/sudaball-*.svg` | 마스코트 수다볼 (기본 / 응원 / 고민) — 7장 참고 |
 
-웹 앱에서는 `src/components/Logo.tsx`(`Logo`, `LogoSymbol`, `LogoWordmark`)와 `src/components/Mascot.tsx`를 사용합니다. 모든 로고는 64 유닛 그리드의 같은 도형이므로, 수정할 때는 SVG 파일과 컴포넌트를 함께 바꿔 주세요.
+웹 앱에서는 `src/components/Logo.tsx`(`Logo`, `LogoSymbol`, `LogoWordmark`)와 `src/components/Mascot.tsx`를 사용합니다. `LogoWordmark`/`Logo`는 `tone` 속성으로 `default`(딥 그린+오렌지), `onDark`(라임+오렌지), `mono`(`currentColor` 단색, 워드마크만)를 고릅니다. 모든 로고는 64 유닛 그리드의 같은 도형이므로, 수정할 때는 SVG 파일과 컴포넌트를 함께 바꿔 주세요.
+
+모든 SVG는 `docs/brand/scripts/brand.mjs` 한 곳에서 생성합니다: `node docs/brand/scripts/brand.mjs docs/brand`. 워드마크 패스 데이터(`WM`)는 이 파일에 그대로 들어 있어 폰트 없이도 저장소만으로 재생성됩니다.
 
 배포용 아이콘 (`public/`): `favicon.svg`, `apple-touch-icon.png`(180, 꽉 찬 사각), `icon-192.png`, `icon-512.png`(둥근 타일), `icon-maskable-512.png`(꽉 찬 사각, 도형은 안전 영역 80% 안), `og-image.png`(1200×630), `manifest.webmanifest`(theme `#0B4A33`, background `#F6F3EC`).
 
-상표 출원 견본 (`docs/trademark-kit/`): `견본_복합상표_로고.jpg`, `견본_도형상표_심볼.jpg`, `견본_흑백_로고.jpg` — v2 SVG에서 흰 배경으로 렌더링했습니다.
+상표 출원 견본 (`docs/trademark-kit/`): `견본_복합상표_로고.jpg`, `견본_도형상표_심볼.jpg`, `견본_흑백_로고.jpg` — v2.1 SVG에서 흰 배경(900×300, 로고 높이 170px 가운데 정렬)으로 렌더링했습니다.
 
 ## 4. 컬러
 
@@ -74,7 +78,14 @@
 
 ## 5. 타이포그래피
 
-- **워드마크:** 전용 제작한 둥글고 굵은 레터링(끝이 둥근 획, 획 두께 16/100). 폰트가 아니라 SVG 패스이므로 **일반 폰트로 다시 타이핑하지 않습니다.** 색은 `잔디` 딥 그린 + `수다` 오렌지, 또는 단색(잉크/흰색)만 씁니다.
+- **워드마크 (v2.1):** 한글 산세리프 **SUIT Heavy**를 바탕으로 만든 커스텀 레터링입니다.
+  - 글자를 아웃라인(패스)으로 바꾼 뒤 바깥 모서리는 크게, 안쪽 모서리는 작게 **둥글게 깎아** 심볼의 둥근 말풍선과 같은 부드러운 인상을 맞췄습니다. 음절 간격은 잉크 기준으로 따로 조정했습니다 (잔–디 64, 디–수 80, 수–다 62 / 1000 유닛).
+  - 폰트가 아니라 SVG 패스이므로 **SUIT나 다른 폰트로 다시 타이핑하지 않습니다.** 반드시 `wordmark*.svg` 또는 `LogoWordmark`를 씁니다.
+  - 색은 `잔디` 딥 그린 + `수다` 오렌지(밝은 배경), `잔디` 라임 + `수다` 오렌지(딥 그린 배경), 또는 단색(잉크/흰색)만 씁니다.
+  - 가로형 락업에서 워드마크 글자 높이는 심볼 높이의 33/64(약 52%)이고 심볼 세로 중앙에 맞춥니다.
+- **원본 서체 라이선스:** SUIT © 2022 SUNN, **SIL Open Font License 1.1** (예약 글꼴 이름 "SUIT"). OFL은 글꼴로 만든 결과물(로고 아트워크 포함)의 상업적 사용을 허용합니다. 저장소에는 폰트 파일을 넣지 않고, 변형한 도형을 "SUIT"라는 이름으로 부르거나 글꼴로 재배포하지 않습니다.
+- **재생성:** `docs/brand/scripts/wordmark-gen.mjs` — npm 패키지 `@sun-typeface/suit@2.0.5`(+ `opentype.js@1.3.4`, `paper@0.12.18`, `clipper-lib@6.4.2`)를 임시 폴더에 받아 실행하면 `brand.mjs`의 `WM`과 같은 패스가 나옵니다. 사용법은 파일 맨 위 주석 참고.
+- **이전 레터링:** v2의 손글씨 라운드 모노라인 워드마크(획 두께 16/100)는 `archive/v2-handdrawn-wordmark/`에 보관만 합니다.
 - **UI 서체:** Pretendard → Apple SD Gothic Neo → Noto Sans KR → 시스템 산세리프 (`src/index.css`).
   - 제목 800, 본문 400~500, 가격 숫자 700~800. 자간 -0.2 ~ -0.4px.
 
