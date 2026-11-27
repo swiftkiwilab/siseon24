@@ -10,6 +10,7 @@ import { CourseBody, CourseHeader } from './components/CourseDetail';
 import { CheapestList, CheapestListHeader } from './components/CheapestList';
 import { ReviewForm } from './components/ReviewForm';
 import { ListIcon } from './components/Icons';
+import { Mascot } from './components/Mascot';
 import { useFavorites } from './hooks/useFavorites';
 import { useReviews } from './hooks/useReviews';
 import { useStoredState } from './hooks/useStoredState';
@@ -21,6 +22,7 @@ import { STORAGE_KEYS } from './lib/storage';
 const isFeeMode = (v: unknown): v is FeeMode => v === 'weekday' || v === 'weekend';
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean';
 const EMPTY: Review[] = [];
+const REVIEW_THANKS = '후기가 등록됐어요. 고마워요!';
 
 export default function App() {
   const mapRef = useRef<LeafletMap>(null);
@@ -218,13 +220,14 @@ export default function App() {
             addReview(r);
             setFormOpen(false);
             setSheetSnap('full');
-            setToast('후기가 등록됐어요. 고마워요!');
+            setToast(REVIEW_THANKS);
           }}
         />
       )}
 
       {toast && (
-        <div className="toast" role="status">
+        <div className={`toast${toast === REVIEW_THANKS ? ' toast-mascot' : ''}`} role="status">
+          {toast === REVIEW_THANKS && <Mascot pose="cheer" size={40} />}
           {toast}
         </div>
       )}

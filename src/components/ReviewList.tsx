@@ -2,13 +2,20 @@ import { useState } from 'react';
 import type { Review } from '../types';
 import { formatDate, toManwon } from '../lib/format';
 import { RATING_KEYS, RATING_LABEL } from '../lib/stats';
+import { Mascot } from './Mascot';
 import { Stars } from './StarRating';
 
 const PAGE = 5;
 
 export function ReviewList({ reviews, userReviewIds }: { reviews: Review[]; userReviewIds: Set<string> }) {
   const [shown, setShown] = useState(PAGE);
-  if (!reviews.length) return <p className="muted small">첫 번째 후기를 남겨주세요.</p>;
+  if (!reviews.length)
+    return (
+      <div className="review-empty">
+        <Mascot size={64} />
+        <p className="muted small">첫 번째 후기를 남겨주세요.</p>
+      </div>
+    );
   return (
     <>
       <ul className="reviews">

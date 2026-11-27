@@ -1,16 +1,23 @@
 :root {
-  --accent: #12814d;
-  --accent-strong: #0b6a3e;
-  --accent-soft: #e7f6ee;
+  /* 잔디수다 v2 palette — see docs/brand/brand-guide.md */
+  --deep: #0b4a33; /* 딥 그린: 워드마크 '잔디', 앱 아이콘 타일, 강조 텍스트 */
+  --lime: #b5e07a; /* 라임: 심볼 말풍선, 채움 전용 (텍스트 금지) */
+  --orange: #f26b21; /* 수다 오렌지: 워드마크 '수다', 별점·포인트 채움 (작은 텍스트 금지) */
+  --orange-ink: #b9480e; /* 오렌지 텍스트용 (흰 배경 5.3:1) */
+  --orange-soft: #fff1e6;
+  --cream: #f6f3ec;
+  --accent: #14774a; /* 잔디 그린: 버튼·링크 (흰 글자 5.6:1) */
+  --accent-strong: #0b4a33;
+  --accent-soft: #eaf5d6;
   --ink: #15201a;
   --ink-2: #4a5650;
-  --ink-3: #7b8781;
-  --line: #e4e9e6;
-  --bg: #f4f6f5;
+  --ink-3: #69756e;
+  --line: #e5e3da;
+  --bg: #f6f3ec;
   --surface: #ffffff;
-  --cheap: #0f7a47;
-  --pricey: #c2410c;
-  --star: #f5a524;
+  --cheap: #14774a;
+  --pricey: #b9480e;
+  --star: #f26b21;
   --radius: 14px;
   --shadow-1: 0 1px 3px rgba(16, 32, 24, 0.12), 0 1px 2px rgba(16, 32, 24, 0.08);
   --shadow-2: 0 6px 20px rgba(16, 32, 24, 0.16);
@@ -148,7 +155,7 @@ h3 {
 .search input:focus {
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(18, 129, 77, 0.15);
+  box-shadow: 0 0 0 3px rgba(20, 119, 74, 0.18);
 }
 .search-icon {
   position: absolute;
@@ -251,8 +258,8 @@ h3 {
   user-select: none;
 }
 .chip.is-on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
   color: #fff;
 }
 .chip-select select {
@@ -339,7 +346,7 @@ h3 {
   color: var(--ink-3);
 }
 .seg button.is-on {
-  background: var(--ink);
+  background: var(--accent-strong);
   color: #fff;
 }
 .seg-block {
@@ -381,7 +388,7 @@ h3 {
   padding: 0 18px;
   border: 0;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--accent-strong);
   color: #fff;
   font-size: 15px;
   font-weight: 700;
@@ -440,6 +447,16 @@ h3 {
   box-shadow: var(--shadow-2);
   white-space: nowrap;
   animation: toast-in 0.2s ease-out;
+}
+.toast-mascot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px 8px 10px;
+}
+.toast-mascot svg {
+  flex: none;
+  margin: -8px 0 -4px;
 }
 @keyframes toast-in {
   from {
@@ -620,8 +637,8 @@ h3 {
 }
 .tag-mine {
   margin-left: 6px;
-  background: var(--accent-soft);
-  color: var(--accent-strong);
+  background: var(--orange-soft);
+  color: var(--orange-ink);
 }
 .fee-inline {
   color: var(--ink);
@@ -833,6 +850,19 @@ h3 {
 }
 .paid-split em.up {
   color: var(--pricey);
+}
+
+/* empty review state with mascot */
+.review-empty {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--cream);
+}
+.review-empty p {
+  margin: 0;
 }
 
 /* rating bars */
@@ -1135,7 +1165,7 @@ h3 {
 .field input:focus,
 .field textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(18, 129, 77, 0.15);
+  box-shadow: 0 0 0 3px rgba(20, 119, 74, 0.18);
 }
 .input-suffix {
   position: relative;
