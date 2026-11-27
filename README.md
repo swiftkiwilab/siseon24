@@ -2,7 +2,7 @@
 
 호갱노노처럼 **지도 위에서 골프장의 그린피를 한눈에 비교**하고, 항목별 후기를 읽고 쓰는 서비스의 프로토타입입니다.
 
-> 브랜드 가이드: [docs/brand](docs/brand/) · 상표 검토: [docs/trademark.md](docs/trademark.md)
+> 브랜드 가이드: [docs/brand](docs/brand/) · 상표권 출원 키트: [docs/trademark-kit](docs/trademark-kit/)
 >
 > 배포: https://swiftkiwilab.github.io/siseon24/
 
