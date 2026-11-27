@@ -11,6 +11,7 @@ import {
 } from '../lib/filters';
 import { feeOf, toManwon, type FeeMode } from '../lib/format';
 import { ChevronDown, CloseIcon, HeartIcon, SearchIcon } from './Icons';
+import { Logo } from './Logo';
 
 interface Props {
   courses: Course[];
@@ -42,15 +43,7 @@ export function TopBar({ courses, filters, mode, onChange, onReset, onPickCourse
   return (
     <header className="topbar">
       <div className="search-row">
-        <div className="brand" aria-label="필드맵">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18">
-              <path d="M9 4v15" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M10 4.5 18 8l-8 3.5z" fill="#c9f2d9" />
-            </svg>
-          </span>
-          <span className="brand-name">필드맵</span>
-        </div>
+        <Logo />
         <form
           className="search"
           role="search"
