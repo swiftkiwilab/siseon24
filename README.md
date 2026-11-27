@@ -1,32 +1,50 @@
-# React + TypeScript + Vite
+# 필드맵 (가칭) — 지도로 비교하는 국내 골프장
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+호갱노노처럼 **지도 위에서 골프장의 그린피를 한눈에 비교**하고, 항목별 후기를 읽고 쓰는 서비스의 프로토타입입니다.
 
-Currently, two official plugins are available:
+> ⚠️ 골프장 이름과 위치는 공개 정보를 기반으로 합니다. **그린피와 후기는 데모 데이터**입니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 실행
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # 프로덕션 빌드
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## 핵심 컨셉
+
+| 호갱노노 | 필드맵 |
+|---|---|
+| 지도 위 평당 시세 | 지도 핀에 오늘의 그린피 (주중/주말 전환) |
+| 실거래가 추이 | 12개월 그린피 추이와 "지금은 평균 대비 몇 % 저렴" |
+| 거주민 리뷰 | 그린·난이도·캐디·시설·가성비 항목별 후기 |
+| 실거래가 신고 | **실제 낸 그린피 제보** (후기 작성 시 입력) |
+| 관심 단지 | 관심 골프장 (하트) |
+
+## 구조
+
+```
+src/
+  types/       공용 데이터 타입 (Course, Review ...)
+  data/        골프장 목록, 시드 후기 (데모)
+  components/  지도, 필터, 바텀시트, 후기 폼 ...
+  lib/         저장소(localStorage), 통계, 포맷 유틸
+  hooks/
+```
+
+## 로드맵
+
+**1단계: 프로토타입 (현재)**
+- 지도, 가격 핀, 클러스터, 필터, 상세 바텀시트, 추이 차트, 후기 작성 (브라우저 저장)
+
+**2단계: 실서비스 MVP**
+- 공공데이터포털 "전국 골프장 현황"으로 전체 골프장 약 500곳 적재
+- 백엔드 (Supabase 또는 Firebase): 회원가입, 후기 서버 저장, 신고·모더레이션
+- 카카오맵 또는 네이버 지도 SDK로 교체 (국내 지도 품질, 길찾기 연동)
+- 그린피 영수증 인증 제보와 포인트 지급
+
+**3단계: 성장**
+- 관심 골프장의 그린피 하락, 잔여 티타임 푸시 알림
+- 예약사 제휴(딥링크와 수수료), 조인·양도 게시판
+- 앱 출시 (PWA, 이후 React Native/Capacitor 래핑으로 플레이스토어 등록)
