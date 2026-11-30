@@ -11,6 +11,8 @@ import { CheapestList, CheapestListHeader } from './components/CheapestList';
 import { ReviewForm } from './components/ReviewForm';
 import { ListIcon } from './components/Icons';
 import { Mascot } from './components/Mascot';
+import { StatsView } from './components/StatsView';
+import { track } from './lib/analytics';
 import { useFavorites } from './hooks/useFavorites';
 import { useReviews } from './hooks/useReviews';
 import { useStoredState } from './hooks/useStoredState';
@@ -23,6 +25,13 @@ const isFeeMode = (v: unknown): v is FeeMode => v === 'weekday' || v === 'weeken
 const isBool = (v: unknown): v is boolean => typeof v === 'boolean';
 const EMPTY: Review[] = [];
 const OFFICIAL_COUNT = courses.filter((c) => c.feeStatus === 'official').length;
+const isStatsHash = () => {
+  try {
+    return window.location.hash === '#stats';
+  } catch {
+    return false;
+  }
+};
 const REVIEW_THANKS = '후기가 등록됐어요. 고마워요!';
 
 export default function App() {
@@ -37,6 +46,8 @@ export default function App() {
   const [formOpen, setFormOpen] = useState(false);
   const [bounds, setBounds] = useState<LatLngBounds | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  // 숨은 점검 화면: 주소 끝에 #stats
+  const [statsOpen, setStatsOpen] = useState(() => isStatsHash());
 
   const { favorites, toggle: toggleFav } = useFavorites();
   const { byCourse, addReview, userReviewIds } = useReviews();
@@ -51,6 +62,35 @@ export default function App() {
     const key = (c: Course) => (hasKnownFee(c) ? c.greenFee[mode] : Infinity);
     return [...inView].sort((a, b) => key(a) - key(b));
   }, [filtered, bounds, mode]);
+
+  useEffect(() => {
+    const on = () => setStatsOpen(isStatsHash());
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  const closeStats = useCallback(() => {
+    setStatsOpen(false);
+    try {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch {
+      window.location.hash = '';
+    }
+  }, []);
+
+  // 상세 열기 통계 (핀·검색·목록 어느 경로든)
+  useEffect(() => {
+    if (selectedId) track('course_open', { courseId: selectedId });
+  }, [selectedId]);
+
+  const changeMode = useCallback(
+    (m: FeeMode) => {
+      if (m === mode) return;
+      setMode(m);
+      track('fee_mode_toggle', { mode: m });
+    },
+    [mode, setMode],
+  );
 
   // toast auto-hide
   useEffect(() => {
@@ -104,13 +144,14 @@ export default function App() {
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (formOpen) setFormOpen(false);
+      if (statsOpen) closeStats();
+      else if (formOpen) setFormOpen(false);
       else if (selectedId) setSelectedId(null);
       else if (listOpen) setListOpen(false);
     };
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
-  }, [formOpen, selectedId, listOpen]);
+  }, [formOpen, selectedId, listOpen, statsOpen, closeStats]);
 
   const reviews = selected ? (byCourse.get(selected.id) ?? EMPTY) : EMPTY;
 
@@ -145,7 +186,7 @@ export default function App() {
 
       <div className={`map-tools${selected || listOpen ? ' is-covered' : ''}`}>
         <Legend scale={scale} mode={mode} />
-        <ModeToggle mode={mode} onChange={setMode} />
+        <ModeToggle mode={mode} onChange={changeMode} />
       </div>
 
       {!selected && !listOpen && (
@@ -221,12 +262,15 @@ export default function App() {
           onClose={() => setFormOpen(false)}
           onSubmit={(r) => {
             addReview(r);
+            track('review_submit', { courseId: r.courseId });
             setFormOpen(false);
             setSheetSnap('full');
             setToast(REVIEW_THANKS);
           }}
         />
       )}
+
+      {statsOpen && <StatsView onClose={closeStats} />}
 
       {toast && (
         <div className={`toast${toast === REVIEW_THANKS ? ' toast-mascot' : ''}`} role="status">

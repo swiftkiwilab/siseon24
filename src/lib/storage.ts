@@ -28,4 +28,6 @@ export const STORAGE_KEYS = {
   // v2: 배너 문구가 '일부만 공식 요금'으로 바뀌어 다시 한 번 보여준다
   bannerDismissed: 'demoBannerDismissed.v2',
   feeMode: 'feeMode.v1',
+  // 로컬 이벤트 카운터 (lib/analytics.ts, #stats 화면)
+  analytics: 'analytics.v1',
 } as const;

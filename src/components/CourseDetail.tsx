@@ -1,7 +1,10 @@
 import type { Course, Review } from '../types';
 import { FEE_MODE_LABEL, formatWon, toManwon, type FeeMode } from '../lib/format';
 import { officialSheetOf } from '../lib/fees';
+import { ANALYTICS_PROVIDERS, EXTERNAL_ANALYTICS_ON, PROVIDER_LABEL } from '../config/analytics';
 import { RATING_KEYS, RATING_LABEL, feeTrendInsight, summarizeRatings } from '../lib/stats';
+import { AdSlot } from './AdSlot';
+import { BookingButton } from './BookingButton';
 import { FeeTableCard, ReportedFeesCard, SourceChip } from './FeeTable';
 import { FeeTrendChart } from './FeeTrendChart';
 import { GlobeIcon, HeartIcon, PencilIcon, PhoneIcon, PinIcon, CloseIcon } from './Icons';
@@ -102,6 +105,8 @@ export function CourseBody({ course, mode, reviews, userReviewIds, onWriteReview
             : '데모 가격 · 18홀 1인 기준 · 카트비/캐디피 별도'}
       </p>
 
+      <BookingButton course={course} />
+
       <ul className="info-list">
         <li>
           <PinIcon size={16} />
@@ -186,6 +191,15 @@ export function CourseBody({ course, mode, reviews, userReviewIds, onWriteReview
         </div>
         <ReviewList reviews={reviews} userReviewIds={userReviewIds} />
       </section>
+
+      <AdSlot onHouseAction={onWriteReview} />
+
+      {EXTERNAL_ANALYTICS_ON && (
+        <p className="analytics-note muted xsmall">
+          익명 이용 통계({ANALYTICS_PROVIDERS.map((p) => PROVIDER_LABEL[p]).join(', ')})를 모아요 ·
+          닉네임·후기 내용은 보내지 않아요
+        </p>
+      )}
     </div>
   );
 }

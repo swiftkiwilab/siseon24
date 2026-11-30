@@ -87,6 +87,11 @@ export interface Course {
   type: CourseType;
   phone?: string;
   website?: string;
+  /**
+   * 공식 예약(또는 예약 안내가 있는 요금) 페이지. 확인된 URL만 넣는다 (src/data/bookingLinks.ts).
+   * 예약 버튼은 lib/booking.ts `resolveBooking` 이 제휴 > bookingUrl > website > 네이버 검색 순으로 고른다.
+   */
+  bookingUrl?: string;
   /** 노캐디 가능 여부. null = 미확인 (확인된 출처가 생기면 true/false로 채운다). */
   noCaddieAvailable: boolean | null;
   /**

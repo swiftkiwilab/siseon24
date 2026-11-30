@@ -1,6 +1,7 @@
 import type { Course } from '../types';
 import { FEE_MODE_LABEL, feeShortLabel, hasKnownFee, type FeeMode } from '../lib/format';
 import { PRICE_COLORS, PRICE_INKS, type PriceScale } from '../lib/priceScale';
+import { BookingMini } from './BookingButton';
 import { HeartIcon } from './Icons';
 
 interface Props {
@@ -36,7 +37,7 @@ export function CheapestList({ courses, mode, scale, favorites, onPick }: Props)
         const known = hasKnownFee(c);
         const b = scale.bucketOf(c.greenFee[mode]);
         return (
-          <li key={c.id}>
+          <li key={c.id} className="cheap-row">
             <button type="button" className="cheap-item" onClick={() => onPick(c)}>
               <span className="rank">{i + 1}</span>
               <span className="cheap-main">
@@ -56,6 +57,7 @@ export function CheapestList({ courses, mode, scale, favorites, onPick }: Props)
                 {feeShortLabel(c, mode)}
               </span>
             </button>
+            <BookingMini course={c} />
           </li>
         );
       })}

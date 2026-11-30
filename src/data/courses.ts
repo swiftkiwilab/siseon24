@@ -17,6 +17,7 @@
 import type { Course, CourseType, FeePoint, GreenFee, Region } from '../types';
 import { OFFICIAL_FEE_SHEETS } from './officialFees';
 import { headlineFromSheet } from '../lib/fees';
+import { BOOKING_URLS, OFFICIAL_HOMEPAGES } from './bookingLinks';
 
 interface CourseSeed {
   name: string;
@@ -213,7 +214,8 @@ export const courses: Course[] = SEEDS.map((seed) => {
   const official = headlineFromSheet(sheet);
   const feeHistory = official ? anchorHistory(demoHistory, official) : demoHistory;
   const greenFee: GreenFee = official ?? { weekday: demoCurrent.weekday, weekend: demoCurrent.weekend };
-  const website = sheet ? originOf(sheet.sourceUrl) : undefined;
+  const website = (sheet ? originOf(sheet.sourceUrl) : undefined) ?? OFFICIAL_HOMEPAGES[id];
+  const bookingUrl = BOOKING_URLS[id];
   return {
     id,
     name: seed.name,
@@ -224,6 +226,7 @@ export const courses: Course[] = SEEDS.map((seed) => {
     holes: seed.holes,
     type: seed.type,
     ...(website ? { website } : {}),
+    ...(bookingUrl ? { bookingUrl } : {}),
     noCaddieAvailable,
     greenFee,
     feeStatus: official ? 'official' : sheet?.dynamicPricing ? 'dynamic' : 'demo',
