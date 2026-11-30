@@ -1,0 +1,436 @@
+[
+  {
+    "courseId": "seoul-001",
+    "name": "인서울27골프클럽",
+    "host": "www.inseoul27.co.kr",
+    "homepage": "https://www.inseoul27.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-028",
+    "name": "가평베네스트GC",
+    "host": "www.benestgolf.com",
+    "homepage": "https://www.benestgolf.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-029",
+    "name": "리앤리CC",
+    "host": "www.leenleecc.co.kr",
+    "homepage": "https://www.leenleecc.co.kr",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-030",
+    "name": "베뉴지CC",
+    "host": "www.venuegcc.com",
+    "homepage": "http://www.venuegcc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-031",
+    "name": "썬힐GC",
+    "host": "www.sunhillgolf.co.kr",
+    "homepage": "http://www.sunhillgolf.co.kr",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-032",
+    "name": "아난티클럽 서울",
+    "host": "ananti.kr",
+    "homepage": "https://ananti.kr/ko/chord",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-033",
+    "name": "마이다스밸리 청평",
+    "host": "www.midasgolf.co.kr",
+    "homepage": "https://www.midasgolf.co.kr",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-034",
+    "name": "고양CC",
+    "host": "www.goyangcc.com",
+    "homepage": "https://www.goyangcc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-036",
+    "name": "올림픽CC",
+    "host": "www.olympicsports.co.kr",
+    "homepage": "https://www.olympicsports.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-039",
+    "name": "강남300CC",
+    "host": "www.kn300.com",
+    "homepage": "https://www.kn300.com",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-040",
+    "name": "곤지암GC",
+    "host": "www.konjiamgolfclub.co.kr",
+    "homepage": "https://www.konjiamgolfclub.co.kr",
+    "confidence": "low"
+  },
+  {
+    "courseId": "gyeonggi-041",
+    "name": "그린힐CC",
+    "host": "www.shinangolf.com",
+    "homepage": "https://www.shinangolf.com/club/greenhillcc",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-044",
+    "name": "김포씨사이드CC",
+    "host": "www.gimpocc.co.kr",
+    "homepage": "https://www.gimpocc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-047",
+    "name": "비전힐스CC",
+    "host": "www.visionhillscc.co.kr",
+    "homepage": "https://www.visionhillscc.co.kr",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-050",
+    "name": "솔트베이GC",
+    "host": "www.saltbay.co.kr",
+    "homepage": "http://www.saltbay.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-052",
+    "name": "더헤븐CC",
+    "host": "www.theheavenresort.com",
+    "homepage": "https://www.theheavenresort.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-053",
+    "name": "제일CC",
+    "host": "www.jaeil-cc.co.kr",
+    "homepage": "https://www.jaeil-cc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-054",
+    "name": "골프존카운티 안성H",
+    "host": "www.golfzoncounty.com",
+    "homepage": "https://www.golfzoncounty.com/gcounty/info/main?cc_code=4",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-055",
+    "name": "골프존카운티 안성W",
+    "host": "www.golfzoncounty.com",
+    "homepage": "https://www.golfzoncounty.com/gcounty/info/main?cc_code=7",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-056",
+    "name": "골프클럽Q 안성",
+    "host": "www.golfclubq.com",
+    "homepage": "https://www.golfclubq.com",
+    "confidence": "high"
+  },
+  {
+    "courseId": "gyeonggi-057",
+    "name": "포웰CC 안성 (구 루나힐스안성)",
+    "host": "as.4wellcc.com",
+    "homepage": "https://as.4wellcc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-058",
+    "name": "마에스트로CC",
+    "host": "www.maestrocc.co.kr",
+    "homepage": "http://www.maestrocc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-059",
+    "name": "신안CC",
+    "host": "www.shinangolf.com",
+    "homepage": "https://www.shinangolf.com",
+    "confidence": "low"
+  },
+  {
+    "courseId": "gyeonggi-060",
+    "name": "안성CC",
+    "host": "www.ansungcc.co.kr",
+    "homepage": "https://www.ansungcc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-061",
+    "name": "안성베네스트GC",
+    "host": "www.benestgolf.com",
+    "homepage": "https://www.benestgolf.com",
+    "confidence": "low"
+  },
+  {
+    "courseId": "gyeonggi-062",
+    "name": "에덴블루CC",
+    "host": "www.edenblue.co.kr",
+    "homepage": "https://www.edenblue.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-063",
+    "name": "윈체스트GC",
+    "host": "www.winchestgc.co.kr",
+    "homepage": "https://www.winchestgc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-064",
+    "name": "이글몬트CC",
+    "host": "www.eaglemontcc.co.kr",
+    "homepage": "https://www.eaglemontcc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-066",
+    "name": "골프존카운티 한림안성",
+    "host": "www.golfzoncounty.com",
+    "homepage": "https://www.golfzoncounty.com/gcounty/info/main?cc_code=29",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-067",
+    "name": "송추CC",
+    "host": "www.songchoo.co.kr",
+    "homepage": "https://www.songchoo.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-068",
+    "name": "더스타휴 골프앤리조트",
+    "host": "www.thestarhue.com",
+    "homepage": "https://www.thestarhue.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-069",
+    "name": "여주CC",
+    "host": "www.yeojoocc.co.kr",
+    "homepage": "https://www.yeojoocc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-070",
+    "name": "금강CC",
+    "host": "www.kccgolf.co.kr",
+    "homepage": "https://www.kccgolf.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-071",
+    "name": "남여주GC",
+    "host": "www.namyeoju.co.kr",
+    "homepage": "https://www.namyeoju.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-075",
+    "name": "루트52CC",
+    "host": "route52cc.com",
+    "homepage": "http://route52cc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-077",
+    "name": "소피아그린CC",
+    "host": "sophiagreen.co.kr",
+    "homepage": "https://sophiagreen.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-079",
+    "name": "스카이밸리CC",
+    "host": "www.skyvalley.co.kr",
+    "homepage": "https://www.skyvalley.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-080",
+    "name": "신라CC",
+    "host": "www.onetheclub.com",
+    "homepage": "https://www.onetheclub.com/shilla/",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-082",
+    "name": "TPC 양평",
+    "host": "www.tpcgolf.co.kr",
+    "homepage": "http://www.tpcgolf.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-083",
+    "name": "여주썬밸리CC",
+    "host": "www.sunvalley.co.kr",
+    "homepage": "https://www.sunvalley.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-084",
+    "name": "이포CC",
+    "host": "ipocc.com",
+    "homepage": "https://ipocc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-085",
+    "name": "자유CC",
+    "host": "www.jayucc.co.kr",
+    "homepage": "https://www.jayucc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-086",
+    "name": "캐슬파인GC",
+    "host": "www.castlepine.co.kr",
+    "homepage": "https://www.castlepine.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-087",
+    "name": "트리니티클럽",
+    "host": "www.trinityclub.co.kr",
+    "homepage": "https://www.trinityclub.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-088",
+    "name": "페럼클럽",
+    "host": "www.ferrumclub.com",
+    "homepage": "https://www.ferrumclub.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-089",
+    "name": "자유로CC",
+    "host": "www.jayurocc.com",
+    "homepage": "https://www.jayurocc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-093",
+    "name": "블루원 용인CC",
+    "host": "yi.blueone.com",
+    "homepage": "https://yi.blueone.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-094",
+    "name": "세현CC",
+    "host": "www.sehyeoncc.com",
+    "homepage": "https://www.sehyeoncc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-096",
+    "name": "써닝포인트CC",
+    "host": "www.sunningpoint.com",
+    "homepage": "https://www.sunningpoint.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-098",
+    "name": "용인CC",
+    "host": "www.yongincc.com",
+    "homepage": "https://www.yongincc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-108",
+    "name": "뉴스프링빌CC",
+    "host": "icheon.newspring.co.kr",
+    "homepage": "https://icheon.newspring.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-110",
+    "name": "마이다스레이크 이천",
+    "host": "www.midasgolf.co.kr",
+    "homepage": "https://www.midasgolf.co.kr",
+    "confidence": "low"
+  },
+  {
+    "courseId": "gyeonggi-112",
+    "name": "H1클럽",
+    "host": "www.h1club.co.kr",
+    "homepage": "https://www.h1club.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-114",
+    "name": "이천실크밸리GC",
+    "host": "www.silkvalleygc.co.kr",
+    "homepage": "https://www.silkvalleygc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-115",
+    "name": "노스팜CC",
+    "host": "www.npcc.co.kr",
+    "homepage": "https://www.npcc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-116",
+    "name": "베스트밸리GC",
+    "host": "www.bestvalleygc.com",
+    "homepage": "https://www.bestvalleygc.com",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-119",
+    "name": "제이퍼블릭GC",
+    "host": "www.jpublic.co.kr",
+    "homepage": "https://www.jpublic.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-120",
+    "name": "타이거CC",
+    "host": "www.tigercc.co.kr",
+    "homepage": "https://www.tigercc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-122",
+    "name": "베어크리크 포천",
+    "host": "bearcreek.co.kr",
+    "homepage": "https://bearcreek.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-124",
+    "name": "티클라우드CC",
+    "host": "www.teecloud.co.kr",
+    "homepage": "https://www.teecloud.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-125",
+    "name": "아도니스CC",
+    "host": "www.adoniscc.co.kr",
+    "homepage": "https://www.adoniscc.co.kr",
+    "confidence": "medium"
+  },
+  {
+    "courseId": "gyeonggi-128",
+    "name": "필로스CC",
+    "host": "www.philosgc.com",
+    "homepage": "http://www.philosgc.com",
+    "confidence": "medium"
+  }
+]
