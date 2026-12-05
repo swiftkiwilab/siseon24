@@ -707,6 +707,7 @@
     "sourceUrl": "https://www.npcc.co.kr/guide/fee.asp",
     "fetchedAt": "2026-12-01T23:53:07Z",
     "effectiveFrom": "2026-11-30",
+    "refresh": "weekly",
     "items": [
       {
         "dayType": "weekday",
@@ -1524,5 +1525,239 @@
     "caddieFee": 150000,
     "rawExcerpt": "그린피 안내 구분 주중 주말 9홀 90,000 110,000 18홀 170,000 210,000 프로모션(특가) 실시간예약에서 그린피 확인 카트 이용 및 캐디피 항목 9홀 18홀 비고 카트이용료 45,000/팀 90,000/팀 악천후시 홀별 정산표 참조 캐디 80,000/팀 150,000/팀",
     "note": "9홀 코스. 18홀은 2회전 요금. 프로모션(특가)은 실시간 예약에서 별도. 9홀 카트 45,000원·캐디 80,000원. 적용일 표기 없음."
+  },
+  {
+    "courseName": "인서울27골프클럽",
+    "host": "inseoul27.co.kr",
+    "sourceUrl": "https://inseoul27.co.kr/m52.php",
+    "fetchedAt": "2026-12-04T09:47:42Z",
+    "items": [],
+    "cartFee": 100000,
+    "caddieFee": 160000,
+    "rawExcerpt": "요금안내 그린피 그린피는 일자별, 시간대별로 구분되어 운영하고 있습니다. 기후,시간,시즌&비시즌 등 차등 운영되오니 실시간 예약 페이지에서 정확한 그린피를 확인하시기 바랍니다. 예약페이지 바로가기 월별 그린피 바로가기 카트비 1캐디 4백 100,000원 캐디피 일반 160,000원 외국어 지정 190,000원",
+    "note": "그린피 고정표 없음: 일자별·시간대별 차등, 실시간 예약 페이지와 월별 그린피 공지로 안내. HTML 주석 처리된 옛 표(주중 250,000/주말 290,000)는 화면에 보이지 않아 쓰지 않음. 외국어 지정 캐디 190,000원. www의 https는 인증서 불일치라 apex(inseoul27.co.kr)에서 수집."
+  },
+  {
+    "courseName": "TPC 양평",
+    "host": "www.clublonge.com",
+    "sourceUrl": "https://www.clublonge.com/Club/yangpyeong/GreenFee",
+    "fetchedAt": "2026-12-04T09:48:24Z",
+    "items": [],
+    "cartFee": 120000,
+    "caddieFee": 160000,
+    "rawExcerpt": "양평TPC 12월 그린피 요금표 카트피 : 팀당 120,000원 (18홀 기준) ㅣ 캐디피 : 팀당 160,000원 (18홀 기준) ⓘ 안내사항 · 상기 요금은 사정에 의해 변경될 수 있습니다. · 기상 상황에 따라 운영 및 요금이 변동될 수 있습니다.",
+    "note": "주차·요일·시간대별 월간 그린피표(인터넷회원 단일 요금, 단부 18홀). 12월 범위: 주중 70,000~120,000, 토요일 140,000~170,000, 일요일 130,000~160,000(12/1~6 화~금 110,000~120,000·토 170,000·일 160,000). 11월표는 1부 160,000~270,000. 고정 대표가로 줄일 수 없어 변동 요금으로 처리. www.tpcgolf.co.kr은 클럽론게(블루트립) 통합 사이트로 301되며, 양평TPC 페이지에서 '27개 홀', '총 27홀 루나/솔라/스텔라' 확인."
+  },
+  {
+    "courseName": "자유CC",
+    "host": "www.jayucc.co.kr",
+    "sourceUrl": "https://www.jayucc.co.kr/guide/reserve-fee-information",
+    "fetchedAt": "2026-12-04T09:48:53Z",
+    "effectiveFrom": "2026-09-01",
+    "items": [
+      {
+        "dayType": "weekday",
+        "audience": "member",
+        "fee": 80000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "member",
+        "fee": 100000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "member",
+        "fee": 100000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekday",
+        "audience": "nonmember",
+        "fee": 200000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "nonmember",
+        "fee": 270000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "nonmember",
+        "fee": 270000,
+        "holes": 18,
+        "slot": "all"
+      }
+    ],
+    "cartFee": 120000,
+    "caddieFee": 150000,
+    "rawExcerpt": "이용요금 * 시행일자 : 2026년 09월 01일 구분 주중 주말 / 공휴일 TEL 정회원 80,000 원 100,000 원 가족회원 100,000 원 180,000 원 지명회원 120,000 원 270,000 원 비회원 200,000 원 270,000 원 5인승카트 / 리무진카트 120,000 원 / 200,000 원 (팀당) 캐디피 일반 캐디 150,000 원 PROFESSIONAL 캐디 200,000 원 (팀당)",
+    "note": "Vue SPA: 요금표가 앱 번들(/js/app.452958d5.js)의 ReserveFeeInformation 컴포넌트에 정적 HTML로 들어 있어 번들에서 판독(API 호출 없음). 가족회원 100,000/180,000, 지명회원 120,000/270,000원. 리무진카트 200,000원, PROFESSIONAL 캐디 200,000원. 9홀 셀프(2인, 3~11월 오후) 비회원 주중 10만~11만·주말 14만(그린피+카트비)."
+  },
+  {
+    "courseName": "올림픽CC",
+    "host": "www.olympicsports.co.kr",
+    "sourceUrl": "https://www.olympicsports.co.kr/use-information/fee-information",
+    "fetchedAt": "2026-12-04T09:49:22Z",
+    "items": [],
+    "cartFee": 100000,
+    "caddieFee": 150000,
+    "rawExcerpt": "요금안내 방문하실 때 요금안내를 확인하고 준수해주시길 바랍니다. [그린피안내 이미지 → 공지사항] 실시간 조인예약시스템 운영 Tee-off 마감은 접수상황에 따라 유동적임 주말과 공휴일은 전화나 인터넷으로 1인, 2인조인 예약, 팀예약 가능 캐디피 이용료 항목 9홀 18홀 팀 (4인 기준) 75,000원 150,000원 카트 이용료 항목 9홀 18홀 인승 카트 (1팀 기준) 50,000원 100,000원",
+    "note": "그린피 고정표 없음: 요금 페이지의 그린피 항목은 공지사항(게시판)으로 가는 배너뿐이고 실시간 조인 예약제로 운영. Vue SPA의 FeeInformation 청크에서 판독. 9홀 캐디 75,000·카트 50,000원, 조인 1인 캐디 38,000원."
+  },
+  {
+    "courseName": "송추CC",
+    "host": "www.songchoo.co.kr",
+    "sourceUrl": "https://www.songchoo.co.kr/use-information/fee-info",
+    "fetchedAt": "2026-12-04T09:49:43Z",
+    "effectiveFrom": "2023-01-01",
+    "items": [
+      {
+        "dayType": "weekday",
+        "audience": "member",
+        "fee": 60000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "member",
+        "fee": 65000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "member",
+        "fee": 65000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekday",
+        "audience": "nonmember",
+        "fee": 230000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "nonmember",
+        "fee": 290000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "nonmember",
+        "fee": 290000,
+        "holes": 18,
+        "slot": "all"
+      }
+    ],
+    "cartFee": 120000,
+    "caddieFee": 150000,
+    "rawExcerpt": "그린피 안내 (2023년 1월 1일부 시행 / VAT 포함가격) 구분 주중 토/공휴일/근로자의 날 일요일 정 회 원 60,000원 65,000원 65,000원 ... 비 회 원 230,000원 290,000원 290,000원 캐디피 안내 구분 캐디피 18홀 150,000원 9홀 80,000원 카트 사용료 카트운영: 1캐디 4백 (VAT 포함가격) 5인승 2인승 트롤리 120,000원 70,000원 15,000원",
+    "note": "Vue SPA의 FeeInfo 청크에서 판독. '토/공휴일/근로자의 날'과 '일요일' 열이 같은 값이라 weekend·holiday로 넣음. 주중·소멸형 회원권 등급별 요금(1부·2부·시간대 차등)은 audience enum에 없어 제외. 2인승 카트 70,000원."
+  },
+  {
+    "courseName": "블루원 용인CC",
+    "host": "yi.blueone.com",
+    "sourceUrl": "https://yi.blueone.com/reservation/reservation?type=3&subType=0",
+    "fetchedAt": "2026-12-04T09:50:03Z",
+    "items": [],
+    "cartFee": 120000,
+    "caddieFee": 150000,
+    "rawExcerpt": "비회원 그린피 구분 성수기 비수기 비회원 주중 205,000원 ~ 225,000원 185,000원 ~ 205,000원 주말 250,000원 ~ 275,000원 235,000원 ~ 255,000원 홈페이지를 통해 예약하시면 예약시점, 예약률, 시즌별, 요일별, 시간대별 다양한 요금으로 예약이 가능합니다. 성수기 : 4월 ~ 6월 / 9월 ~ 11월 비수기 : 1월 ~ 3월 / 7월 ~ 8월 / 12월 카트 대여료 정상 120,000원 대 당 요금 캐디피 A(일반) 18홀 150,000원",
+    "note": "회원제(서·중코스) 비회원 그린피가 범위로만 게시돼 변동 요금으로 처리. 정회원 주중 75,000·주말 95,000원. 대중형(동코스 9홀, 전면 노캐디) 퍼블릭18홀 성수기 주중 155,000~165,000·주말 185,000~195,000, 비수기 주중 135,000~155,000·주말 165,000~185,000. 캐디 S 160,000·SS 180,000·P 200,000원. Vue SPA의 Reservation 청크(회원/대중형 요금제 탭)에서 판독, 별도 Fee 라우트는 빈 자리표시자."
+  },
+  {
+    "courseName": "이포CC",
+    "host": "ipocc.com",
+    "sourceUrl": "https://ipocc.com/custom-menu/242",
+    "fetchedAt": "2026-12-04T09:53:13Z",
+    "effectiveFrom": "2024-02-17",
+    "items": [
+      {
+        "dayType": "weekday",
+        "audience": "member",
+        "fee": 130000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "member",
+        "fee": 160000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "member",
+        "fee": 160000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekday",
+        "audience": "nonmember",
+        "fee": 230000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "nonmember",
+        "fee": 290000,
+        "holes": 18,
+        "slot": "all"
+      },
+      {
+        "dayType": "holiday",
+        "audience": "nonmember",
+        "fee": 290000,
+        "holes": 18,
+        "slot": "all"
+      }
+    ],
+    "cartFee": 120000,
+    "caddieFee": 150000,
+    "rawExcerpt": "입장요금표(18홀 경기 기준) 2024/02/17 구분 입장료 개별소비세 농어촌특별세 교육세 부가가치세 계 평일 회원 98,982 12,000 3,600 3,600 11,818 130,000 비회원 189,891 12,000 3,600 3,600 20,909 230,000 주말 회원 126,255 12,000 3,600 3,600 14,545 160,000 비회원 244,437 12,000 3,600 3,600 26,363 290,000 ... 토요일 , 일요일 , 공휴일은 주말요금을 적용합니다. 골프카트(APRO 5인승 승용골프카) 일반 120,000원 (1대 당) 리무진 220,000원 (1대 당) 캐디피(홀 아웃 시 현장 지급) 1부/2부 150,000원",
+    "note": "holeinonecloud SaaS(Next.js) — 본문은 ipocc-hp-api.holeinonecloud.com /api/v1/content/CUSTOM-MENU242(golfClubId 4)의 html. 3부 비회원(2025-05-01): 주중(화~금) 200,000·주말 240,000원(정상가, 월별 할인)은 slot enum에 없어 제외. 리무진 카트 220,000원. 3부 캐디 드라이빙 80,000·교육생 120,000·일반 160,000원."
+  },
+  {
+    "courseName": "제이퍼블릭GC",
+    "host": "www.jpublic.co.kr",
+    "sourceUrl": "https://www.jpublic.co.kr/info/price",
+    "fetchedAt": "2026-12-04T09:52:33Z",
+    "items": [
+      {
+        "dayType": "weekday",
+        "audience": "public",
+        "fee": 90000,
+        "holes": 12,
+        "slot": "all"
+      },
+      {
+        "dayType": "weekend",
+        "audience": "public",
+        "fee": 105000,
+        "holes": 12,
+        "slot": "all"
+      }
+    ],
+    "caddieFee": 100000,
+    "rawExcerpt": "그린피 구분 주중 주말 그린피(12홀) 90,000 105,000 카트사용료 구분 주중 휴일 12홀(1인) 15,000 캐디피 구분 배치 요금 12홀(3인~4인) 1팀당 1캐디 100,000 12홀(2인) 90,000",
+    "note": "12홀 라운드 요금만 게시(18홀 요금 없음 → 지도 대표가 없음). 카트는 1인 15,000원(12홀)이라 팀 단위 cartFee는 비움. 캐디 2인 90,000원. holeinonecloud SaaS — 본문은 jpublicgc-hp-api.holeinonecloud.com /api/v1/content/INFO_PRICE(golfClubId 15)의 html. 적용일 표기 없음."
   }
 ]

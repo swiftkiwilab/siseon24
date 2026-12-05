@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# fees-check 보고서(로컬 실행 산출물)
+fees-check-report.md

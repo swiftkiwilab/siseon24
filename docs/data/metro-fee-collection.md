@@ -219,3 +219,97 @@
 2. 접근 불가 8곳(베네스트 2곳의 Incapsula, 리앤리·포웰의 403, 뉴스프링빌 WAF, H1클럽 CloudFront)은 국내 IP 수집기나 수동 입력으로 처리합니다.
 3. 월별·주별 공지형(노스팜 주 단위, 소피아그린 반월, 실크밸리·고양·자유로·용인·골프클럽Q 월별)은 공지 게시물을 파싱하는 수집기를 따로 둘지 검토합니다. 노스팜의 고정값은 2026-12-06 이후 낡은 값이 됩니다.
 4. robots 차단 4곳(마이다스 2곳, 루트52, 베어크리크)은 운영사에 요금 게시 허락이나 피드를 요청합니다.
+
+## 8. 2차 수집 (다른 호스트에서 본문을 받는 8곳)
+
+- 수집일: 2026-12-04 09:47 ~ 09:55 (UTC)
+- 대상: 3절 허용 목록 후보 호스트가 열린 뒤 인서울27, TPC 양평, 자유CC, 올림픽CC, 송추CC, 블루원 용인CC, 이포CC, 제이퍼블릭GC
+  - 요청서에는 '자유로CC'로 적혀 있었지만, `api.jayucc.co.kr`을 쓰는 곳은 **자유CC**(gyeonggi-085, 여주)입니다. 자유로CC(gyeonggi-089, 연천)는 1차에서 이미 '실시간 변동'으로 수집했습니다.
+- 결과: [`fee-samples.json`](./fee-samples.json)에 8건 추가(43 → 51건) → `node scripts/gen-official-fees.mjs` 재생성(51곳 매칭, 고정 30 · 변동 21, UNMATCHED 없음)
+- 방법: 1차와 같은 규칙입니다. 사이트 호스트와 API 호스트 모두 robots.txt를 먼저 받았고, 일반 브라우저 UA로 같은 호스트 요청 사이를 1.2초 이상 띄웠습니다(로그 최소 간격 1.21초). 호스트당 15건 이하, 로그인 없음. **Playwright는 쓰지 않았습니다.** SPA는 JS 번들·라우트 청크에서 요금 컴포넌트를 찾아 읽거나(Vue 4곳), 번들에서 찾은 공개 JSON API를 직접 호출했습니다(holeinonecloud 2곳).
+
+### 8.1 robots.txt
+
+| 호스트 | 결과 |
+|---|---|
+| inseoul27.co.kr | `Allow: /` |
+| www.clublonge.com | `Allow: /`, `Disallow: /api/`, `/*.aspx`, `/*.ashx`, 관리·계정 경로. `Crawl-delay: 1`. 허용 경로(`/Club/yangpyeong/...`)만 요청 |
+| www.jayucc.co.kr | `Allow: /` |
+| www.olympicsports.co.kr, www.songchoo.co.kr, yi.blueone.com | robots.txt 없음(SPA가 index.html로 응답) → 제한 없음 |
+| ipocc.com, www.jpublic.co.kr | 404 → 제한 없음 |
+| api.jayucc.co.kr, api.olympicsports.co.kr, api.songchoo.co.kr, api-yi.blueone.com | 401 JSON(파일 없음) → 제한 없음. 요금이 번들에 정적으로 있어 API 본 요청은 하지 않음 |
+| ipocc-hp-api / jpublicgc-hp-api.holeinonecloud.com | 200이지만 robots 형식이 아닌 오류 JSON(파일 없음) → 제한 없음 |
+| ipocc-hp-static / jpublicgc-hp-static.holeinonecloud.com | S3 403 AccessDenied(파일 없음). 본문에 필요 없어 더 요청하지 않음 |
+
+### 8.2 골프장별 결과
+
+| id | 골프장 | 공식 사이트 확인 | 결과 | 대표가 | 카트·캐디 | 요금 출처 URL | 비고 |
+|---|---|---|---|---|---|---|---|
+| seoul-001 | 인서울27골프클럽 | 확인(푸터 "서울특별시 강서구 오쇠동 1-2번지 인서울27 골프클럽") | 실시간 변동 |  | 카트 100,000 · 캐디 160,000 | https://inseoul27.co.kr/m52.php | "그린피는 일자별, 시간대별로 구분 … 실시간 예약 페이지에서 확인". HTML 주석 속 옛 표(250,000/290,000)는 화면에 안 보여 무시 |
+| gyeonggi-082 | TPC 양평 | 확인: `www.tpcgolf.co.kr` → 클럽론게(블루트립 운영, 5개 구장 통합) 301. 양평TPC 페이지에 "양평 TPC GC", "국내 유일 TPC". **개명이 아니라 운영사 통합 사이트로 이전** | 실시간 변동 |  | 카트 120,000 · 캐디 160,000 | https://www.clublonge.com/Club/yangpyeong/GreenFee | 월간 표가 주차·요일·시간대별(인터넷회원 단일가). 12월 주중 7만~12만, 토 14만~17만, 일 13만~16만. 표 데이터는 페이지 인라인 JSON(`renderGreenFeeTable`) |
+| gyeonggi-085 | 자유CC | 확인(번들: "경기도 여주시 가남읍 자유그린길 69", "정규 18홀 회원제", 조선호텔앤리조트) | **고정 요금표** | 주중 200,000 / 주말 270,000 | 카트 120,000 · 캐디 150,000 | https://www.jayucc.co.kr/guide/reserve-fee-information | 시행일 2026-09-01. 요금표가 `app.452958d5.js`의 ReserveFeeInformation 컴포넌트에 정적 HTML로 있음 |
+| gyeonggi-036 | 올림픽CC | 확인(번들 푸터 "경기도 고양시 덕양구 벽제동 465 (주)올림픽 컨트리클럽") | 실시간 변동 |  | 카트 100,000 · 캐디 150,000 | https://www.olympicsports.co.kr/use-information/fee-information | 그린피 칸은 공지사항으로 가는 배너 이미지뿐, "실시간 조인예약시스템 운영" |
+| gyeonggi-067 | 송추CC | 확인(번들 푸터 "경기도 양주시 광적면 쇠장이길 435") | **고정 요금표** | 주중 230,000 / 주말 290,000 | 카트 120,000 · 캐디 150,000 | https://www.songchoo.co.kr/use-information/fee-info | 2023-01-01 시행. FeeInfo 청크에서 판독 |
+| gyeonggi-093 | 블루원 용인CC | 확인(번들 푸터 "경기도 용인시 처인구 원삼면 보개원삼로1534번길 40") | 실시간 변동 |  | 카트 120,000 · 캐디 150,000 | https://yi.blueone.com/reservation/reservation?type=3&subType=0 | 비회원이 성수기·비수기 **범위**로만 게시(주중 18.5만~22.5만 등). 요금은 Reservation 청크의 '회원 요금제'·'대중형 요금제' 탭. `Fee` 라우트 청크는 빈 자리표시자 |
+| gyeonggi-084 | 이포CC | 확인(API `golfclub/integrated`: 이포컨트리클럽, "경기도 여주시 금사면 장흥로 416") | **고정 요금표** | 주중 230,000 / 주말 290,000 | 카트 120,000 · 캐디 150,000 | https://ipocc.com/custom-menu/242 | 2024-02-17 적용. 3부 비회원(2025-05-01) 20만/24만은 slot enum에 없어 note |
+| gyeonggi-119 | 제이퍼블릭GC | 확인(API: "J-퍼블릭", "경기도 파주시 조리읍 장곡로 100") | 고정 요금표(**12홀**) | 없음(18홀 요금 없음) | 캐디 100,000(카트 1인 15,000) | https://www.jpublic.co.kr/info/price | 그린피(12홀) 주중 90,000 · 주말 105,000. 18홀 값이 없어 `headlineFromSheet`가 대표가를 만들지 않음 → 지도는 데모 값, 상세 요금표에 12홀 행만 표시 |
+
+**공식 요금표(대표가)를 새로 얻은 곳: 자유CC, 송추CC, 이포CC** (3곳). 제이퍼블릭GC는 공식 표가 있지만 12홀 기준이라 대표가가 없습니다.
+**실시간 변동으로 등록한 곳: 인서울27, TPC 양평, 올림픽CC, 블루원 용인CC** (4곳).
+
+### 8.3 판독 메모
+
+- **SPA 번들 판독(Vue)**: 자유·올림픽·송추·블루원은 요금표가 API가 아니라 JS 컴포넌트 안의 정적 HTML이었습니다. 그래서 각 사이트에서 index/app 번들 1개와 요금 라우트 청크 1개만 받아 읽었고, `api.*` 호스트에는 robots.txt 외 요청을 하지 않았습니다. `sourceUrl`은 사용자가 여는 라우트(번들 라우터 정의로 확인)입니다.
+- **holeinonecloud(Next.js) API**: 메뉴·본문이 `{club}-hp-api.holeinonecloud.com`에서 옵니다. `GET /api/v1/golfclub/integrated?preview=N`(골프장 정보·메뉴 트리)과 `GET /api/v1/content/{메뉴코드 대문자}`를 쓰며, 본문 요청에는 `golfClubId` 헤더(이포 4, 제이퍼블릭 15)가 필요합니다(없으면 `FN_COMMON_001` 오류). 코드는 이포 `CUSTOM-MENU242`, 제이퍼블릭 `INFO_PRICE`. 다음 갱신 때는 이 두 요청만 하면 됩니다.
+- **세금 분해 표(이포)**: 입장료+개별소비세+농특세+교육세+부가세의 '계' 열을 그린피로 넣었습니다.
+- **같은 값의 일요일 열(송추)**: '토/공휴일/근로자의 날'과 '일요일'이 같아 `weekend`·`holiday`로 넣었습니다. 회원권 등급별(주중·소멸형) 시간대 요금은 enum 밖이라 제외.
+
+### 8.4 SEEDS 수정(값만, 줄 순서 그대로)
+
+| id | 골프장 | 변경 | 근거(공식 사이트) |
+|---|---|---|---|
+| gyeonggi-082 | TPC 양평 | holes 18 → **27** | 코스안내 "COURSE SCALE 총 27홀 · COURSE 루나/솔라/스텔라", 클럽소개 "27개 홀 어디서도 블라인드 홀 없이" |
+| gyeonggi-093 | 블루원 용인CC | holes 18 → **27**, type 대중제 → **회원제** | 코스 메뉴가 "서코스(회원제) · 중코스(회원제) · 동코스(대중형)"이고, 대중형 요금이 "퍼블릭9홀/퍼블릭18홀"(9홀 2회전)입니다. 회원제 18홀 + 대중형 9홀이라 금강CC(회원제18+대중제9 → 회원제·27)와 같은 기준으로 바꿨습니다 |
+
+검토했지만 바꾸지 않은 곳:
+- **제이퍼블릭GC**(holes 9): API 코스 목록이 `6홀` 코스 1개이고 요금이 "그린피(12홀)", 우천 캐디피가 "1~6홀/7홀 이상"이라 실제로는 **6홀 코스(2회전 12홀)**로 보입니다. 다만 6은 앱 홀수 필터(9/18/27+) 밖의 값이라 제품 결정이 필요해 그대로 두었습니다.
+- **이포CC**(holes 18): 정규 OUT/IN 18홀 외에 "퍼블릭 6홀" 메뉴가 따로 있습니다. 정규 코스 기준 18은 맞아 그대로 둠.
+- **블루원 용인CC 주소**: SEEDS는 "백암면"이지만 공식 사이트는 "원삼면 보개원삼로1534번길 40"입니다. 이번 규칙상 holes/type 외에는 고치지 않아 기록만 남깁니다.
+- **TPC 양평 주소**: 공식 사이트에서 주소를 확인하지 못했습니다(오시는 길 미요청).
+- 자유CC(18홀 회원제), 송추CC, 올림픽CC, 인서울27은 공식 사이트 내용과 어긋나는 점이 없었습니다.
+
+### 8.5 앱 반영
+
+- `BOOKING_URLS`: 8곳 요금 출처 URL 추가(seoul-001, gyeonggi-082·085·036·067·093·084·119). 딥링크는 SPA 라우터 정의나 직접 요청(ipocc `/custom-menu/242`, jpublic `/info/price`, jayucc `/guide/reserve-fee-information` 200)으로 확인했습니다.
+- `OFFICIAL_HOMEPAGES`: 인서울27(`https://inseoul27.co.kr`)과 TPC 양평(`https://www.clublonge.com/Club/yangpyeong/About`) 추가, SPA 6곳 주석을 '2차 수집'으로 갱신.
+- `npm run build`, `npx oxlint` 통과(오류·경고 없음. 빌드의 Vite 500kB 청크 크기 안내는 기존과 같음).
+
+### 8.6 요청 수(호스트별)
+
+합계 57건(robots.txt 포함), 모든 호스트 15건 이하, Playwright 0건.
+
+| 호스트 | 요청 |
+|---|---:|
+| inseoul27.co.kr | 3 |
+| www.clublonge.com | 7 |
+| www.jayucc.co.kr | 4 |
+| api.jayucc.co.kr | 1 |
+| www.olympicsports.co.kr | 3 |
+| api.olympicsports.co.kr | 1 |
+| www.songchoo.co.kr | 3 |
+| api.songchoo.co.kr | 1 |
+| yi.blueone.com | 4 |
+| api-yi.blueone.com | 1 |
+| ipocc.com | 8 |
+| ipocc-hp-api.holeinonecloud.com | 3 |
+| ipocc-hp-static.holeinonecloud.com | 1 |
+| www.jpublic.co.kr | 9 |
+| jpublicgc-hp-api.holeinonecloud.com | 7 |
+| jpublicgc-hp-static.holeinonecloud.com | 1 |
+
+- 제이퍼블릭 API 7건에는 헤더 없이 보낸 실패 요청 2건(`info_price`, `INFO_PRICE` → `FN_COMMON_001`)이 들어 있습니다. 두 SaaS 사이트가 같은 빌드라 번들 탐색은 두 호스트에 나눠 받았습니다.
+
+### 8.7 아직 막힌 호스트
+
+이번 8곳에서는 더 막힌 호스트가 없습니다. 1차 3절 이외에 새로 필요한 허용 호스트도 없습니다. 남은 미수집은 1차 7절의 접근 불가 8곳·robots 차단 4곳·로그인 1곳 그대로입니다.
+- 참고: 인서울27의 월별 그린피 공지(`/board/board.php?bo_table=notice&idx=201`)와 실시간 예약(`booking.inseoul27.co.kr`, 허용 목록 밖)은 열지 않았습니다. 올림픽CC의 월별 그린피도 공지사항 게시판(API 경유)에 있어 이번에는 열지 않았습니다.

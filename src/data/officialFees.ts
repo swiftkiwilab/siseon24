@@ -2,7 +2,7 @@
 // 재생성: node scripts/gen-official-fees.mjs
 //
 // 공식 홈페이지에 게시된 요금(수집일 2026-11-27).
-// 매칭된 골프장 43곳 (고정 요금표 26곳, 실시간 변동 17곳).
+// 매칭된 골프장 51곳 (고정 요금표 30곳, 실시간 변동 21곳).
 // UNMATCHED (courses.ts 에 없음): 없음
 import type { OfficialFeeSheet } from '../types';
 
@@ -629,6 +629,116 @@ export const OFFICIAL_FEE_SHEETS: OfficialFeeSheet[] = [
       { courseId: 'gyeonggi-116', source: 'official', dayType: 'weekend', slot: 'all', audience: 'public', holes: 18, fee: 210000, observedAt: '2026-12-02T00:03:52Z', sourceUrl: 'https://www.bestvalleygc.com/Info/Fees' },
       { courseId: 'gyeonggi-116', source: 'official', dayType: 'weekday', slot: 'all', audience: 'public', holes: 9, fee: 90000, observedAt: '2026-12-02T00:03:52Z', sourceUrl: 'https://www.bestvalleygc.com/Info/Fees' },
       { courseId: 'gyeonggi-116', source: 'official', dayType: 'weekend', slot: 'all', audience: 'public', holes: 9, fee: 110000, observedAt: '2026-12-02T00:03:52Z', sourceUrl: 'https://www.bestvalleygc.com/Info/Fees' },
+    ],
+  },
+  // 인서울27골프클럽
+  {
+    courseId: 'seoul-001',
+    sourceUrl: 'https://inseoul27.co.kr/m52.php',
+    fetchedAt: '2026-12-04T09:47:42Z',
+    cartFee: 100000,
+    caddieFee: 160000,
+    dynamicPricing: true,
+    note: '그린피 고정표 없음: 일자별·시간대별 차등, 실시간 예약 페이지와 월별 그린피 공지로 안내. HTML 주석 처리된 옛 표(주중 250,000/주말 290,000)는 화면에 보이지 않아 쓰지 않음. 외국어 지정 캐디 190,000원. www의 https는 인증서 불일치라 apex(inseoul27.co.kr)에서 수집.',
+    quotes: [],
+  },
+  // TPC 양평
+  {
+    courseId: 'gyeonggi-082',
+    sourceUrl: 'https://www.clublonge.com/Club/yangpyeong/GreenFee',
+    fetchedAt: '2026-12-04T09:48:24Z',
+    cartFee: 120000,
+    caddieFee: 160000,
+    dynamicPricing: true,
+    note: '주차·요일·시간대별 월간 그린피표(인터넷회원 단일 요금, 단부 18홀). 12월 범위: 주중 70,000~120,000, 토요일 140,000~170,000, 일요일 130,000~160,000(12/1~6 화~금 110,000~120,000·토 170,000·일 160,000). 11월표는 1부 160,000~270,000. 고정 대표가로 줄일 수 없어 변동 요금으로 처리. www.tpcgolf.co.kr은 클럽론게(블루트립) 통합 사이트로 301되며, 양평TPC 페이지에서 \'27개 홀\', \'총 27홀 루나/솔라/스텔라\' 확인.',
+    quotes: [],
+  },
+  // 자유CC
+  {
+    courseId: 'gyeonggi-085',
+    sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information',
+    fetchedAt: '2026-12-04T09:48:53Z',
+    effectiveFrom: '2026-09-01',
+    cartFee: 120000,
+    caddieFee: 150000,
+    note: 'Vue SPA: 요금표가 앱 번들(/js/app.452958d5.js)의 ReserveFeeInformation 컴포넌트에 정적 HTML로 들어 있어 번들에서 판독(API 호출 없음). 가족회원 100,000/180,000, 지명회원 120,000/270,000원. 리무진카트 200,000원, PROFESSIONAL 캐디 200,000원. 9홀 셀프(2인, 3~11월 오후) 비회원 주중 10만~11만·주말 14만(그린피+카트비).',
+    quotes: [
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'weekday', slot: 'all', audience: 'member', holes: 18, fee: 80000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'weekend', slot: 'all', audience: 'member', holes: 18, fee: 100000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'holiday', slot: 'all', audience: 'member', holes: 18, fee: 100000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'weekday', slot: 'all', audience: 'nonmember', holes: 18, fee: 200000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'weekend', slot: 'all', audience: 'nonmember', holes: 18, fee: 270000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+      { courseId: 'gyeonggi-085', source: 'official', dayType: 'holiday', slot: 'all', audience: 'nonmember', holes: 18, fee: 270000, effectiveFrom: '2026-09-01', observedAt: '2026-12-04T09:48:53Z', sourceUrl: 'https://www.jayucc.co.kr/guide/reserve-fee-information' },
+    ],
+  },
+  // 올림픽CC
+  {
+    courseId: 'gyeonggi-036',
+    sourceUrl: 'https://www.olympicsports.co.kr/use-information/fee-information',
+    fetchedAt: '2026-12-04T09:49:22Z',
+    cartFee: 100000,
+    caddieFee: 150000,
+    dynamicPricing: true,
+    note: '그린피 고정표 없음: 요금 페이지의 그린피 항목은 공지사항(게시판)으로 가는 배너뿐이고 실시간 조인 예약제로 운영. Vue SPA의 FeeInformation 청크에서 판독. 9홀 캐디 75,000·카트 50,000원, 조인 1인 캐디 38,000원.',
+    quotes: [],
+  },
+  // 송추CC
+  {
+    courseId: 'gyeonggi-067',
+    sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info',
+    fetchedAt: '2026-12-04T09:49:43Z',
+    effectiveFrom: '2023-01-01',
+    cartFee: 120000,
+    caddieFee: 150000,
+    note: 'Vue SPA의 FeeInfo 청크에서 판독. \'토/공휴일/근로자의 날\'과 \'일요일\' 열이 같은 값이라 weekend·holiday로 넣음. 주중·소멸형 회원권 등급별 요금(1부·2부·시간대 차등)은 audience enum에 없어 제외. 2인승 카트 70,000원.',
+    quotes: [
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'weekday', slot: 'all', audience: 'member', holes: 18, fee: 60000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'weekend', slot: 'all', audience: 'member', holes: 18, fee: 65000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'holiday', slot: 'all', audience: 'member', holes: 18, fee: 65000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'weekday', slot: 'all', audience: 'nonmember', holes: 18, fee: 230000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'weekend', slot: 'all', audience: 'nonmember', holes: 18, fee: 290000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+      { courseId: 'gyeonggi-067', source: 'official', dayType: 'holiday', slot: 'all', audience: 'nonmember', holes: 18, fee: 290000, effectiveFrom: '2023-01-01', observedAt: '2026-12-04T09:49:43Z', sourceUrl: 'https://www.songchoo.co.kr/use-information/fee-info' },
+    ],
+  },
+  // 블루원 용인CC
+  {
+    courseId: 'gyeonggi-093',
+    sourceUrl: 'https://yi.blueone.com/reservation/reservation?type=3&subType=0',
+    fetchedAt: '2026-12-04T09:50:03Z',
+    cartFee: 120000,
+    caddieFee: 150000,
+    dynamicPricing: true,
+    note: '회원제(서·중코스) 비회원 그린피가 범위로만 게시돼 변동 요금으로 처리. 정회원 주중 75,000·주말 95,000원. 대중형(동코스 9홀, 전면 노캐디) 퍼블릭18홀 성수기 주중 155,000~165,000·주말 185,000~195,000, 비수기 주중 135,000~155,000·주말 165,000~185,000. 캐디 S 160,000·SS 180,000·P 200,000원. Vue SPA의 Reservation 청크(회원/대중형 요금제 탭)에서 판독, 별도 Fee 라우트는 빈 자리표시자.',
+    quotes: [],
+  },
+  // 이포CC
+  {
+    courseId: 'gyeonggi-084',
+    sourceUrl: 'https://ipocc.com/custom-menu/242',
+    fetchedAt: '2026-12-04T09:53:13Z',
+    effectiveFrom: '2024-02-17',
+    cartFee: 120000,
+    caddieFee: 150000,
+    note: 'holeinonecloud SaaS(Next.js) — 본문은 ipocc-hp-api.holeinonecloud.com /api/v1/content/CUSTOM-MENU242(golfClubId 4)의 html. 3부 비회원(2025-05-01): 주중(화~금) 200,000·주말 240,000원(정상가, 월별 할인)은 slot enum에 없어 제외. 리무진 카트 220,000원. 3부 캐디 드라이빙 80,000·교육생 120,000·일반 160,000원.',
+    quotes: [
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'weekday', slot: 'all', audience: 'member', holes: 18, fee: 130000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'weekend', slot: 'all', audience: 'member', holes: 18, fee: 160000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'holiday', slot: 'all', audience: 'member', holes: 18, fee: 160000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'weekday', slot: 'all', audience: 'nonmember', holes: 18, fee: 230000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'weekend', slot: 'all', audience: 'nonmember', holes: 18, fee: 290000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+      { courseId: 'gyeonggi-084', source: 'official', dayType: 'holiday', slot: 'all', audience: 'nonmember', holes: 18, fee: 290000, effectiveFrom: '2024-02-17', observedAt: '2026-12-04T09:53:13Z', sourceUrl: 'https://ipocc.com/custom-menu/242' },
+    ],
+  },
+  // 제이퍼블릭GC
+  {
+    courseId: 'gyeonggi-119',
+    sourceUrl: 'https://www.jpublic.co.kr/info/price',
+    fetchedAt: '2026-12-04T09:52:33Z',
+    caddieFee: 100000,
+    note: '12홀 라운드 요금만 게시(18홀 요금 없음 → 지도 대표가 없음). 카트는 1인 15,000원(12홀)이라 팀 단위 cartFee는 비움. 캐디 2인 90,000원. holeinonecloud SaaS — 본문은 jpublicgc-hp-api.holeinonecloud.com /api/v1/content/INFO_PRICE(golfClubId 15)의 html. 적용일 표기 없음.',
+    quotes: [
+      { courseId: 'gyeonggi-119', source: 'official', dayType: 'weekday', slot: 'all', audience: 'public', holes: 12, fee: 90000, observedAt: '2026-12-04T09:52:33Z', sourceUrl: 'https://www.jpublic.co.kr/info/price' },
+      { courseId: 'gyeonggi-119', source: 'official', dayType: 'weekend', slot: 'all', audience: 'public', holes: 12, fee: 105000, observedAt: '2026-12-04T09:52:33Z', sourceUrl: 'https://www.jpublic.co.kr/info/price' },
     ],
   },
 ];

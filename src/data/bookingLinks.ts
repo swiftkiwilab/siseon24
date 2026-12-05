@@ -58,6 +58,15 @@ export const BOOKING_URLS: Readonly<Record<string, string>> = {
   'gyeonggi-080': 'https://www.onetheclub.com/shilla/charge', // 신라CC (실시간·변동 요금 안내)
   'gyeonggi-116': 'https://www.bestvalleygc.com/Info/Fees', // 베스트밸리GC
   'gyeonggi-117': 'https://www.seowongolf.co.kr/hills/reservation/fee', // 서원힐스CC (2026-11-27 수집분, Phase A 추가로 id 매칭됨)
+  // ── 수도권 Phase B 2차 (2026-12-04 수집, 다른 호스트·SPA 8곳) ──
+  'seoul-001': 'https://inseoul27.co.kr/m52.php', // 인서울27골프클럽 (실시간·변동 요금 안내)
+  'gyeonggi-082': 'https://www.clublonge.com/Club/yangpyeong/GreenFee', // TPC 양평 (클럽론게 통합 사이트, 주차별 변동 그린피표)
+  'gyeonggi-085': 'https://www.jayucc.co.kr/guide/reserve-fee-information', // 자유CC
+  'gyeonggi-036': 'https://www.olympicsports.co.kr/use-information/fee-information', // 올림픽CC (실시간 조인 예약, 변동)
+  'gyeonggi-067': 'https://www.songchoo.co.kr/use-information/fee-info', // 송추CC
+  'gyeonggi-093': 'https://yi.blueone.com/reservation/reservation?type=3&subType=0', // 블루원 용인CC (회원 요금제 탭, 변동 범위)
+  'gyeonggi-084': 'https://ipocc.com/custom-menu/242', // 이포CC
+  'gyeonggi-119': 'https://www.jpublic.co.kr/info/price', // 제이퍼블릭GC (12홀 요금)
 };
 
 /**
@@ -113,10 +122,12 @@ export const OFFICIAL_HOMEPAGES: Readonly<Record<string, string>> = {
   'gyeonggi-080': 'https://www.onetheclub.com/shilla/', // 신라CC (원더클럽 통합 사이트)
   'gyeonggi-116': 'https://www.bestvalleygc.com', // 베스트밸리GC
   'gyeonggi-039': 'https://www.kn300.com', // 강남300CC (그린피 미게시)
-  'gyeonggi-085': 'https://www.jayucc.co.kr', // 자유CC (SPA, 요금 미수집)
-  'gyeonggi-067': 'https://www.songchoo.co.kr', // 송추CC (SPA, 요금 미수집)
-  'gyeonggi-093': 'https://yi.blueone.com', // 블루원 용인CC (SPA, 요금 미수집)
-  'gyeonggi-036': 'https://www.olympicsports.co.kr', // 올림픽CC (SPA, 제목만 확인)
-  'gyeonggi-084': 'https://ipocc.com', // 이포CC (SPA, 제목만 확인)
-  'gyeonggi-119': 'https://www.jpublic.co.kr', // 제이퍼블릭GC (SPA, 제목만 확인)
+  'gyeonggi-085': 'https://www.jayucc.co.kr', // 자유CC (SPA, 2차에서 앱 번들로 요금 수집)
+  'gyeonggi-067': 'https://www.songchoo.co.kr', // 송추CC (SPA, 2차에서 요금 청크로 수집)
+  'gyeonggi-093': 'https://yi.blueone.com', // 블루원 용인CC (SPA, 2차에서 예약 청크로 요금 확인)
+  'gyeonggi-036': 'https://www.olympicsports.co.kr', // 올림픽CC (SPA, 2차에서 주소 확인)
+  'gyeonggi-084': 'https://ipocc.com', // 이포CC (holeinonecloud SaaS, 2차에서 API로 주소 확인)
+  'gyeonggi-119': 'https://www.jpublic.co.kr', // 제이퍼블릭GC (holeinonecloud SaaS, 2차에서 API로 주소 확인)
+  'seoul-001': 'https://inseoul27.co.kr', // 인서울27골프클럽 (www의 https는 인증서 불일치라 apex)
+  'gyeonggi-082': 'https://www.clublonge.com/Club/yangpyeong/About', // TPC 양평 (tpcgolf.co.kr → 클럽론게 통합 사이트 301)
 };

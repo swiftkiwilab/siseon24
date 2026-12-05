@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [ccr-1db2fb29-792gpu, main]
+    # 요금 점검 워크플로(fees-check.yml)가 커밋하는 지문 파일만 바뀐 push는 재배포하지 않는다.
+    paths-ignore:
+      - docs/data/fee-fingerprints.json
   workflow_dispatch:
 
 permissions:
